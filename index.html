@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wanderly – Journeys worth leaving home for</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b2530; --ink-2:#12394a; --mist:#e9eeec; --paper:#f7f9f8;
+  --brass:#c9a45c; --lagoon:#3e8e8a; --text:#1b2f38; --muted:#5d727b;
+  --display:"Bodoni Moda","Didot",Georgia,serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--text);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.wrap{width:min(1200px,92%);margin-inline:auto}
+
+/* NAV */
+.nav{position:absolute;inset:0 0 auto 0;z-index:5;padding:26px 0;color:#fff}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--display);font-size:1.5rem;letter-spacing:.32em;font-weight:500}
+.nav ul{display:flex;gap:34px;list-style:none;font-size:.95rem}
+.nav ul a{opacity:.85;padding-bottom:4px;border-bottom:1px solid transparent;transition:.25s}
+.nav ul a:hover{opacity:1;border-color:var(--brass)}
+.nav .cta{border:1px solid rgba(255,255,255,.55);padding:10px 22px;border-radius:40px;font-size:.92rem;transition:.25s}
+.nav .cta:hover{background:#fff;color:var(--ink)}
+.burger{display:none;background:none;border:0;color:#fff;cursor:pointer}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--ink)}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.06);transition:opacity 1.8s ease,transform 9s ease}
+.slide.on{opacity:1;transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,37,48,.55) 0%,rgba(11,37,48,.1) 38%,rgba(11,37,48,.85) 100%)}
+.hero-in{position:relative;z-index:2;padding-bottom:clamp(28px,5vw,60px)}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,5vw,4.4rem);line-height:1.08;max-width:15ch;margin-bottom:34px;letter-spacing:-.01em}
+.hero h1 em{font-style:italic}
+
+/* SEARCH */
+.search{display:grid;grid-template-columns:1.5fr 1fr 1fr auto;background:#fff;color:var(--text);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.35);max-width:960px}
+.field{display:flex;flex-direction:column;padding:14px 22px;border-right:1px solid #e3e9e7;min-width:0}
+.field:nth-child(3){border-right:0}
+.field label{font-size:.78rem;color:var(--muted);margin-bottom:2px}
+.field input,.field select{border:0;background:transparent;font-size:1rem;font-weight:500;outline:0;width:100%;padding:2px 0}
+.field:focus-within{background:var(--mist);border-radius:18px 0 0 18px}
+.search button{margin:8px;padding:0 30px;border:0;border-radius:12px;background:var(--ink);color:#fff;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:10px;transition:.25s}
+.search button:hover{background:var(--lagoon)}
+.search svg{width:18px;height:18px}
+.wordmark{position:relative;z-index:2;font-family:var(--display);font-size:clamp(3.4rem,17.5vw,17rem);letter-spacing:.06em;line-height:.8;text-align:center;color:rgba(255,255,255,.14);white-space:nowrap;user-select:none;padding-top:30px;margin-bottom:-.12em;overflow:hidden}
+.dots{display:flex;gap:8px;margin-top:22px}
+.dots button{width:34px;height:3px;border:0;background:rgba(255,255,255,.35);cursor:pointer;border-radius:2px;padding:0}
+.dots button.on{background:var(--brass)}
+
+/* DESTINATIONS */
+section{padding:clamp(70px,9vw,130px) 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:44px}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(2rem,4vw,3.3rem);line-height:1.1;max-width:18ch}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{border:1px solid #c5d1ce;background:transparent;padding:9px 20px;border-radius:40px;cursor:pointer;font-size:.92rem;transition:.2s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:22px}
+.card{position:relative;grid-column:span 4;min-height:420px;border-radius:22px;overflow:hidden;color:#fff;background:var(--ink-2);display:flex;align-items:flex-end;isolation:isolate;cursor:pointer}
+.card:nth-child(5n+1){grid-column:span 7}
+.card:nth-child(5n+2){grid-column:span 5}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s ease}
+.card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 35%,rgba(8,26,35,.88))}
+.card:hover img{transform:scale(1.05)}
+.card .info{padding:26px;width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:14px}
+.card h3{font-family:var(--display);font-weight:400;font-size:1.7rem;line-height:1.15}
+.card p{font-size:.92rem;opacity:.85}
+.price{text-align:right;font-size:.82rem;opacity:.9;white-space:nowrap}
+.price b{display:block;font-family:var(--display);font-size:1.45rem;font-weight:500;color:var(--brass)}
+.save{position:absolute;top:18px;right:18px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);color:#fff;cursor:pointer;display:grid;place-items:center;transition:.2s}
+.save:hover{background:rgba(255,255,255,.4)}
+.save[aria-pressed="true"]{background:#fff;color:#c0392b}
+.save svg{width:19px;height:19px}
+.empty{padding:50px 0;color:var(--muted);display:none}
+
+/* WHY */
+.why{background:var(--ink);color:#fff}
+.why h2{max-width:20ch}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:56px}
+.why-grid div{border-top:1px solid rgba(201,164,92,.5);padding-top:26px}
+.why-grid h3{font-family:var(--display);font-weight:400;font-size:1.5rem;margin-bottom:10px}
+.why-grid p{color:#b8cbd2;max-width:34ch}
+
+/* QUOTE BAND */
+.band{position:relative;color:#fff;text-align:center;background:url("https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1800&q=70") center/cover fixed,var(--ink-2)}
+.band::before{content:"";position:absolute;inset:0;background:rgba(8,26,35,.55)}
+.band .wrap{position:relative}
+.band blockquote{font-family:var(--display);font-style:italic;font-size:clamp(1.6rem,3.4vw,2.8rem);line-height:1.3;max-width:26ch;margin-inline:auto}
+.band cite{display:block;margin-top:22px;font-style:normal;font-size:.95rem;opacity:.8}
+
+/* NEWSLETTER + FOOTER */
+.news{background:var(--mist)}
+.news .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.news p{color:var(--muted);margin-top:14px;max-width:40ch}
+.sub{display:flex;gap:10px;background:#fff;border-radius:50px;padding:8px;box-shadow:0 10px 30px rgba(11,37,48,.08)}
+.sub input{flex:1;border:0;outline:0;padding:0 18px;background:transparent;min-width:0}
+.sub button{border:0;background:var(--ink);color:#fff;padding:14px 28px;border-radius:40px;cursor:pointer;font-weight:600;transition:.25s}
+.sub button:hover{background:var(--lagoon)}
+.msg{margin-top:12px;font-size:.92rem;color:var(--lagoon);min-height:1.4em;padding-left:18px}
+footer{background:var(--ink);color:#b8cbd2;padding:60px 0 34px;font-size:.93rem}
+.foot{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
+footer .logo{color:#fff;margin-bottom:12px}
+footer ul{list-style:none;display:grid;gap:8px}
+footer ul a:hover{color:var(--brass)}
+.foot h4{color:#fff;font-weight:600;margin-bottom:14px;font-size:.95rem}
+.legal{margin-top:46px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);font-size:.85rem}
+
+
+/* DETAIL MODAL */
+.card:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+.card .more{position:absolute;left:26px;top:22px;font-size:.85rem;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);padding:6px 14px;border-radius:30px;opacity:0;transform:translateY(-6px);transition:.3s}
+.card:hover .more,.card:focus-visible .more{opacity:1;transform:none}
+body.lock{overflow:hidden}
+dialog.modal{border:0;padding:0;width:min(1060px,94vw);max-height:92vh;border-radius:24px;overflow:hidden;background:var(--paper);color:var(--text);margin:auto}
+dialog.modal[open]{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+dialog.modal::backdrop{background:rgba(6,20,27,.72);backdrop-filter:blur(6px)}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+.m-scroll{max-height:92vh;overflow:auto}
+.m-hero{position:relative;height:clamp(240px,44vh,420px);background:var(--ink) center/cover;color:#fff;display:flex;align-items:flex-end}
+.m-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,26,35,.35),transparent 40%,rgba(8,26,35,.8))}
+.m-hero div{position:relative;z-index:1;padding:30px 36px}
+.m-hero h2{font-size:clamp(2rem,4.5vw,3.4rem);max-width:none}
+.m-hero p{opacity:.9}
+.m-btn{position:absolute;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.22);backdrop-filter:blur(8px);color:#fff;cursor:pointer;display:grid;place-items:center;transition:.2s}
+.m-btn:hover{background:#fff;color:var(--ink)}
+.m-btn svg{width:20px;height:20px}
+.m-close{top:18px;right:18px}
+.m-prev,.m-next{top:50%;transform:translateY(-50%)}
+.m-prev{left:16px}.m-next{right:16px}
+.m-body{display:grid;grid-template-columns:1.6fr 1fr;gap:44px;padding:36px}
+.m-facts{display:flex;gap:30px;flex-wrap:wrap;margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid #dfe7e4}
+.m-facts span{display:block;font-size:.8rem;color:var(--muted)}
+.m-facts b{font-weight:600}
+.m-main h3{font-family:var(--display);font-weight:400;font-size:1.5rem;margin:28px 0 12px}
+.m-main>p{max-width:60ch}
+.m-hl{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
+.m-hl li{padding-left:22px;position:relative}
+.m-hl li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:1px;background:var(--brass)}
+.m-days{display:grid;gap:12px}
+.m-days div{border-left:2px solid var(--brass);padding:2px 0 2px 16px}
+.m-days b{display:block}
+.m-days span{color:var(--muted);font-size:.95rem}
+.m-book{align-self:start;position:sticky;top:0;background:#fff;border-radius:18px;padding:24px;box-shadow:0 14px 40px rgba(11,37,48,.12)}
+.m-book .from{font-size:.85rem;color:var(--muted)}
+.m-book .big{font-family:var(--display);font-size:2.2rem;line-height:1.1}
+.m-book label{display:block;font-size:.8rem;color:var(--muted);margin:16px 0 4px}
+.m-book select{width:100%;padding:12px;border:1px solid #cfdad7;border-radius:10px;background:#fff}
+.step{display:flex;align-items:center;justify-content:space-between;border:1px solid #cfdad7;border-radius:10px;padding:6px}
+.step button{width:36px;height:36px;border-radius:8px;border:0;background:var(--mist);cursor:pointer;font-size:1.2rem}
+.step button:hover{background:var(--brass);color:#fff}
+.total{display:flex;justify-content:space-between;margin:20px 0 14px;padding-top:16px;border-top:1px solid #e3e9e7}
+.total b{font-size:1.2rem}
+.m-book .go{width:100%;border:0;background:var(--ink);color:#fff;padding:15px;border-radius:12px;font-weight:600;cursor:pointer;transition:.25s}
+.m-book .go:hover{background:var(--lagoon)}
+.m-book .ok{margin-top:12px;font-size:.9rem;color:var(--lagoon);min-height:1.3em}
+@media(max-width:860px){
+  .m-body{grid-template-columns:1fr;gap:28px;padding:24px}
+  .m-book{position:static}
+  .m-hero div{padding:22px 24px}
+  .m-prev,.m-next{top:auto;bottom:18px;transform:none}
+  .m-prev{left:auto;right:74px}.m-next{right:18px}
+}
+@media(max-width:520px){dialog.modal{width:100vw;max-height:100vh;height:100vh;border-radius:0}.m-scroll{max-height:100vh;height:100%}.m-hl{grid-template-columns:1fr}}
+
+
+/* DESIGNERS */
+.dz{background:var(--paper)}
+.dz-bar{display:grid;grid-template-columns:1fr 220px;gap:12px;max-width:760px;margin-bottom:34px}
+.dz-bar input,.dz-bar select{padding:15px 20px;border:1px solid #c5d1ce;border-radius:50px;background:#fff;font-size:1rem;outline:0;width:100%}
+.dz-bar input:focus,.dz-bar select:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(201,164,92,.35)}
+.dz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
+.dz-card{background:#fff;border-radius:20px;padding:26px;box-shadow:0 8px 28px rgba(11,37,48,.07);display:flex;flex-direction:column;gap:12px}
+.dz-top{display:flex;gap:16px;align-items:center}
+.av{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--display);font-size:1.3rem;flex:none}
+.dz-card h3{font-family:var(--display);font-weight:400;font-size:1.3rem;line-height:1.2}
+.dz-card .loc{font-size:.88rem;color:var(--muted)}
+.dz-card p{font-size:.95rem;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags span{font-size:.8rem;background:var(--mist);padding:4px 11px;border-radius:30px}
+.dz-meta{font-size:.85rem;color:var(--muted)}
+.dz-card button{border:1px solid var(--ink);background:transparent;padding:11px;border-radius:40px;cursor:pointer;font-weight:600;transition:.25s}
+.dz-card button:hover{background:var(--ink);color:#fff}
+.dz-note{margin-top:26px;font-size:.85rem;color:var(--muted)}
+dialog.msgbox{border:0;border-radius:22px;padding:30px;width:min(460px,92vw);margin:auto;background:#fff;color:var(--text)}
+dialog.msgbox::backdrop{background:rgba(6,20,27,.7);backdrop-filter:blur(6px)}
+dialog.msgbox[open]{animation:pop .3s ease}
+.msgbox h3{font-family:var(--display);font-weight:400;font-size:1.6rem;margin-bottom:6px}
+.msgbox label{display:block;font-size:.8rem;color:var(--muted);margin:14px 0 4px}
+.msgbox input,.msgbox textarea{width:100%;padding:12px 14px;border:1px solid #cfdad7;border-radius:10px;font:inherit}
+.msgbox textarea{min-height:90px;resize:vertical}
+.msgbox .row{display:flex;gap:10px;margin-top:20px}
+.msgbox .row button{flex:1;padding:13px;border-radius:40px;cursor:pointer;font-weight:600;border:1px solid var(--ink);background:transparent}
+.msgbox .row .send{background:var(--ink);color:#fff}
+.msgbox .row .send:hover{background:var(--lagoon);border-color:var(--lagoon)}
+.msgbox .ok{margin-top:12px;color:var(--lagoon);font-size:.9rem;min-height:1.3em}
+@media(max-width:600px){.dz-bar{grid-template-columns:1fr}}
+
+
+.m-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}
+.m-gal button{padding:0;border:2px solid transparent;border-radius:12px;overflow:hidden;cursor:pointer;aspect-ratio:4/3;background:var(--mist);transition:.2s}
+.m-gal button img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.m-gal button:hover img{transform:scale(1.06)}
+.m-gal button[aria-current="true"]{border-color:var(--brass)}
+
+
+[hidden]{display:none!important}
+.navr{display:flex;align-items:center;gap:14px}
+.auth{display:flex;gap:8px;align-items:center}
+.abtn{border:1px solid rgba(255,255,255,.55);padding:9px 20px;border-radius:40px;background:transparent;color:#fff;cursor:pointer;font-size:.92rem;transition:.25s;white-space:nowrap}
+.abtn:hover{background:rgba(255,255,255,.18)}
+.abtn.solid{background:#fff;color:var(--ink);border-color:#fff}
+.abtn.solid:hover{background:var(--brass);border-color:var(--brass)}
+.m-kd{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+.m-kd div{padding:11px 0;border-bottom:1px solid #e3e9e7}
+.m-kd dt{font-size:.8rem;color:var(--muted)}
+.m-kd dd{font-weight:500;font-size:.95rem}
+.m-note{font-size:.82rem;color:var(--muted);margin-top:10px}
+.tabs{display:flex;gap:4px;margin:16px 0 4px;background:var(--mist);border-radius:40px;padding:4px}
+.tabs button{flex:1;border:0;padding:10px;border-radius:40px;cursor:pointer;background:transparent;font-weight:600}
+.tabs button[aria-selected="true"]{background:#fff;box-shadow:0 2px 8px rgba(11,37,48,.12)}
+.msgbox .err{margin-top:10px;color:#b3402f;font-size:.9rem;min-height:1.3em}
+dialog.msgbox.wide{width:min(640px,94vw);max-height:92vh;overflow:auto}
+.steps{display:flex;gap:8px;list-style:none;margin:14px 0 6px;font-size:.82rem;color:var(--muted)}
+.steps li{flex:1;border-top:3px solid #dfe7e4;padding-top:6px}
+.steps li.on{border-color:var(--brass);color:var(--text);font-weight:600}
+.sum{background:var(--mist);border-radius:14px;padding:16px 18px;margin-top:12px}
+.sum b{font-family:var(--display);font-weight:400;font-size:1.25rem;display:block}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.msgbox .opt{display:flex;gap:12px;align-items:flex-start;border:1px solid #cfdad7;border-radius:12px;padding:14px;margin:10px 0 0;cursor:pointer;font-size:.95rem;color:var(--text)}
+.msgbox .opt input{width:auto;margin-top:5px}
+.msgbox .opt small{display:block;color:var(--muted)}
+.pl{display:flex;justify-content:space-between;padding:5px 0}
+.pl.t{border-top:1px solid #e3e9e7;margin-top:6px;padding-top:12px;font-weight:600}
+.ref{font-family:var(--display);font-size:2rem;letter-spacing:.08em;margin:6px 0}
+.bk{border:1px solid #dfe7e4;border-radius:14px;padding:16px;margin-top:12px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.bk h4{font-family:var(--display);font-weight:400;font-size:1.2rem}
+.bk p{font-size:.88rem;color:var(--muted)}
+.bk .st{font-size:.8rem;background:var(--mist);padding:3px 10px;border-radius:30px;display:inline-block;margin-top:6px}
+.bk .st.x{background:#f6dcd7;color:#8a2e20}
+.bk button{border:1px solid #cfdad7;background:#fff;padding:8px 16px;border-radius:30px;cursor:pointer;align-self:center}
+.bk button:hover{border-color:#8a2e20;color:#8a2e20}
+@media(max-width:600px){.g2,.m-kd{grid-template-columns:1fr}.abtn{padding:8px 14px}}
+
+
+/* PHONE + GOOGLE SIGN-IN */
+.gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;padding:13px;border:1px solid #cfdad7;background:#fff;border-radius:40px;cursor:pointer;font-weight:600;transition:.2s}
+.gbtn:hover{background:var(--mist)}
+.gbtn b{font-size:1.15rem;background:linear-gradient(90deg,#4285f4,#ea4335,#fbbc05,#34a853);-webkit-background-clip:text;background-clip:text;color:transparent}
+.or{display:flex;align-items:center;gap:12px;margin:18px 0 2px;font-size:.82rem;color:var(--muted)}
+.or::before,.or::after{content:"";flex:1;height:1px;background:#dfe7e4}
+.hint{font-size:.85rem;background:var(--mist);padding:10px 14px;border-radius:10px;margin-top:12px}
+
+.phone-row{display:flex;gap:8px}
+.phone-row select{flex:0 0 46%;min-width:0;padding:12px 10px;border:1px solid #cfdad7;border-radius:10px;background:#fff;font:inherit;color:inherit}
+.phone-row input{flex:1;min-width:0}
+
+
+/* PLANNER, REVIEWS, SHARE */
+.plan{background:var(--mist)}
+.plan-form{background:#fff;border-radius:22px;padding:28px;box-shadow:0 14px 40px rgba(11,37,48,.08);display:grid;gap:20px;max-width:980px}
+.plan-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.plan-form label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:4px}
+.plan-form input,.plan-form select{width:100%;padding:12px 14px;border:1px solid #cfdad7;border-radius:10px;background:#fff;font:inherit}
+.plan-form .int-h{font-size:.8rem;color:var(--muted);margin-bottom:8px}
+.plan-go{justify-self:start;border:0;background:var(--ink);color:#fff;padding:14px 32px;border-radius:40px;font-weight:600;cursor:pointer;transition:.25s}
+.plan-go:hover{background:var(--lagoon)}
+.plan-res{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+.plan-note{margin-top:34px;color:var(--muted)}
+.pcard{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 28px rgba(11,37,48,.07);display:flex;flex-direction:column}
+.pcard .ph{height:170px;background:var(--ink-2) center/cover;position:relative}
+.pcard .pct{position:absolute;top:12px;right:12px;background:var(--brass);color:var(--ink);font-weight:700;font-size:.85rem;padding:5px 12px;border-radius:30px}
+.pcard .pb{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pcard h3{font-family:var(--display);font-weight:400;font-size:1.3rem;line-height:1.2}
+.pcard .pp{font-size:.9rem;color:var(--muted)}
+.pcard .reasons{display:flex;gap:6px;flex-wrap:wrap}
+.pcard .reasons span{font-size:.78rem;background:var(--mist);padding:4px 10px;border-radius:30px}
+.pcard .reasons span.bad{background:#f6e3df;color:#8f3a2c}
+.pcard .dr{font-size:.88rem;border-left:2px solid var(--brass);padding-left:12px;display:grid;gap:4px}
+.pcard .note{font-size:.82rem;color:var(--muted)}
+.pcard button{margin-top:auto;border:1px solid var(--ink);background:transparent;padding:11px;border-radius:40px;cursor:pointer;font-weight:600;transition:.25s}
+.pcard button:hover{background:var(--ink);color:#fff}
+.card .rate{display:inline-block;margin-top:6px;font-size:.82rem;background:rgba(255,255,255,.22);backdrop-filter:blur(6px);padding:2px 10px;border-radius:30px}
+.m-share{top:18px;right:72px}
+.rv-sum{font-size:1.05rem;margin-bottom:14px}
+.rv-item{border-top:1px solid #e3e9e7;padding:14px 0}
+.rv-item .st{color:var(--brass);letter-spacing:2px}
+.rv-item b{margin-left:8px}
+.rv-item time{color:var(--muted);font-size:.82rem;margin-left:8px}
+.rv-item p{margin-top:4px;font-size:.95rem}
+.rv-form{margin-top:18px;background:var(--mist);border-radius:16px;padding:18px}
+.rv-form h4{margin-bottom:8px;font-weight:600}
+.stars{display:flex;gap:4px;margin-bottom:10px}
+.stars button{border:0;background:none;font-size:1.7rem;line-height:1;color:#b7c4c0;cursor:pointer;padding:0 2px}
+.stars button.on{color:var(--brass)}
+.rv-form textarea{width:100%;min-height:80px;padding:12px;border:1px solid #cfdad7;border-radius:10px;font:inherit;resize:vertical}
+.rv-form .go2{margin-top:10px;border:0;background:var(--ink);color:#fff;padding:11px 24px;border-radius:40px;font-weight:600;cursor:pointer}
+.rv-form .go2:hover{background:var(--lagoon)}
+.rv-form .small{font-size:.8rem;color:var(--muted);margin-top:8px}
+.rv-err{color:#b3402f;font-size:.88rem;min-height:1.2em;margin-top:6px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 22px;border-radius:40px;font-size:.92rem;opacity:0;pointer-events:none;transition:.3s;z-index:9999}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:960px){.plan-grid{grid-template-columns:1fr 1fr}.plan-res{grid-template-columns:1fr}}
+@media(max-width:520px){.plan-form{padding:20px}.plan-grid{grid-template-columns:1fr}.m-share{right:68px}}
+
+#destinations .head{margin-bottom:26px}
+.filters{display:grid;gap:14px;margin-bottom:38px}
+.frow{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.flab{font-size:.85rem;color:var(--muted);min-width:76px}
+@media(max-width:600px){.frow{align-items:flex-start;flex-direction:column;gap:8px}}
+
+
+/* POLICIES SECTION */
+.policy-sec{background:var(--paper)}
+.policy-sec .intro{color:var(--muted);max-width:56ch;margin-top:12px}
+.lgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+.lcard{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid #dfe7e4;border-radius:20px;padding:28px;color:inherit;text-decoration:none;transition:.3s}
+.lcard:hover,.lcard:focus-visible{transform:translateY(-4px);box-shadow:0 16px 40px rgba(11,37,48,.1);border-color:var(--brass)}
+.lcard h3{font-family:var(--display);font-weight:400;font-size:1.4rem;line-height:1.2}
+.lcard p{color:var(--muted);font-size:.95rem;flex:1}
+.lcard .go{font-weight:600;display:flex;align-items:center;gap:8px;color:var(--ink)}
+.lcard .go svg{width:18px;height:18px;transition:transform .3s}
+.lcard:hover .go svg{transform:translateX(4px)}
+@media(max-width:960px){.lgrid{grid-template-columns:1fr}}
+
+
+/* CATEGORY TILES */
+.cats{background:var(--paper);padding-bottom:20px}
+.cat-h{font-family:var(--display);font-weight:400;font-size:1.5rem;margin:28px 0 4px}
+.cat-p{color:var(--muted);margin-bottom:18px;max-width:60ch}
+.ctiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.ctile{position:relative;height:230px;border:0;border-radius:18px;overflow:hidden;background:var(--ink-2);color:#fff;text-align:left;cursor:pointer;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;transition:transform .3s}
+.ctile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .7s}
+.ctile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,26,35,0) 30%,rgba(8,26,35,.88))}
+.ctile:hover{transform:translateY(-4px)}.ctile:hover img{transform:scale(1.07)}
+.ctile h4{font-family:var(--display);font-weight:400;font-size:1.35rem;line-height:1.15}
+.ctile p{font-size:.85rem;opacity:.88;margin:4px 0 8px}
+.ctile span{align-self:flex-start;font-size:.78rem;background:rgba(255,255,255,.22);backdrop-filter:blur(6px);padding:3px 11px;border-radius:30px}
+.res-note{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:-14px 0 20px;color:var(--muted);font-size:.95rem}
+.res-note button{border:1px solid var(--ink);background:transparent;padding:6px 16px;border-radius:40px;cursor:pointer;font-weight:600}
+.res-note button:hover{background:var(--ink);color:#fff}
+@media(max-width:600px){.ctiles{grid-template-columns:1fr 1fr;gap:12px}.ctile{height:190px;padding:14px}.ctile h4{font-size:1.15rem}.ctile p{display:none}}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .nav ul,.nav .cta{display:none}
+  .burger{display:block}
+  .nav.open ul{display:flex;flex-direction:column;position:absolute;top:70px;left:4%;right:4%;background:var(--ink);padding:24px;border-radius:16px;gap:18px}
+  .search{grid-template-columns:1fr 1fr}
+  .field:nth-child(1){grid-column:1/-1;border-right:0;border-bottom:1px solid #e3e9e7}
+  .field:nth-child(2){border-right:1px solid #e3e9e7}
+  .field:focus-within{border-radius:0}
+  .search button{grid-column:1/-1;padding:16px;justify-content:center}
+  .card,.card:nth-child(5n+1),.card:nth-child(5n+2){grid-column:span 6}
+  .why-grid{grid-template-columns:1fr;gap:34px}
+  .news .wrap{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .card,.card:nth-child(5n+1),.card:nth-child(5n+2){grid-column:1/-1;min-height:360px}
+  .search{border-radius:16px}
+  .sub{flex-direction:column;border-radius:22px}
+  .sub input{padding:14px 18px}
+  .band{background-attachment:scroll}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+  .slide{transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Wanderly home">WANDERLY</a>
+    <ul>
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#destinations">Destinations</a></li>
+      <li><a href="#planner">Plan a trip</a></li>
+      <li><a href="#designers">Designers</a></li>
+      <li><a href="#why">Why Wanderly</a></li>
+      <li><a href="#journal">Journal</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#policies">Policies</a></li>
+    </ul>
+    <div class="navr"><span class="auth" id="authArea"></span>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+    </button></div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="slide on" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2000&q=75')"></div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=2000&q=75')"></div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=2000&q=75')"></div>
+
+    <div class="wrap hero-in">
+      <h1>Journeys worth <em>leaving home</em> for.</h1>
+      <form class="search" id="searchForm" role="search" autocomplete="off">
+        <div class="field">
+          <label for="q">Where to?</label>
+          <input id="q" type="search" placeholder="Bali, Kyoto, the Alps…">
+        </div>
+        <div class="field">
+          <label for="month">When</label>
+          <select id="month">
+            <option>Any month</option><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="guests">Travellers</label>
+          <select id="guests"><option>1 traveller</option><option selected>2 travellers</option><option>3–5 travellers</option><option>6+ travellers</option></select>
+        </div>
+        <button type="submit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          Search trips
+        </button>
+      </form>
+      <div class="dots" id="dots" aria-label="Choose background photo"></div>
+    </div>
+    <div class="wordmark" aria-hidden="true">WANDERLY</div>
+  </div>
+
+  <section class="cats" id="categories">
+    <div class="wrap">
+      <div class="head"><h2>Explore by category</h2></div>
+      <h3 class="cat-h">Browse by trip type</h3>
+      <p class="cat-p">Choose the kind of trip you want. Each choice shows the matching destinations below.</p>
+      <div class="ctiles" id="catTypes"></div>
+      <h3 class="cat-h">Browse by region</h3>
+      <p class="cat-p">Choose where in the world you want to go.</p>
+      <div class="ctiles" id="catRegions"></div>
+    </div>
+  </section>
+
+  <section id="destinations">
+    <div class="wrap">
+      <div class="head">
+        <h2>Places we keep going back to</h2>
+      </div>
+      <div class="filters">
+        <div class="frow"><span class="flab" id="fTypeL">Trip type</span>
+          <div class="chips" id="chips" role="group" aria-labelledby="fTypeL">
+            <button class="chip" aria-pressed="true" data-f="all">All</button>
+            <button class="chip" aria-pressed="false" data-f="beach">Beach</button>
+            <button class="chip" aria-pressed="false" data-f="mountain">Mountains</button>
+            <button class="chip" aria-pressed="false" data-f="city">Cities</button>
+            <button class="chip" aria-pressed="false" data-f="culture">Culture</button>
+            <button class="chip" aria-pressed="false" data-f="desert">Desert</button>
+          </div>
+        </div>
+        <div class="frow"><span class="flab" id="fRegL">Region</span>
+          <div class="chips" id="regions" role="group" aria-labelledby="fRegL">
+            <button class="chip" aria-pressed="true" data-f="all">All</button>
+            <button class="chip" aria-pressed="false" data-f="India">India</button>
+            <button class="chip" aria-pressed="false" data-f="Asia">Asia</button>
+            <button class="chip" aria-pressed="false" data-f="Europe">Europe</button>
+            <button class="chip" aria-pressed="false" data-f="North America">North America</button>
+            <button class="chip" aria-pressed="false" data-f="Middle East &amp; Africa">Middle East &amp; Africa</button>
+          </div>
+        </div>
+      </div>
+      <div class="res-note" id="resNote" aria-live="polite"></div>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty">No trips match those filters. Try another region or trip type, or clear the search box.</p>
+    </div>
+  </section>
+
+  <section class="why" id="why">
+    <div class="wrap">
+      <h2>Every trip is built around you, not a brochure</h2>
+      <div class="why-grid">
+        <div><h3>Planned by people who've been</h3><p>Our travel designers visit every stay and guide before it goes on your itinerary.</p></div>
+        <div><h3>Small groups, quiet corners</h3><p>We book early mornings and off-peak hours so you see places without the crowds.</p></div>
+        <div><h3>Someone on call, always</h3><p>A real person answers if a flight shifts or a plan falls through, any hour of the day.</p></div>
+      </div>
+    </div>
+  </section>
+
+    <section class="plan" id="planner">
+    <div class="wrap">
+      <div class="head"><h2>Tell us how you like to travel</h2></div>
+      <form class="plan-form" id="plForm" novalidate>
+        <div class="plan-grid">
+          <div><label for="plBudget">Budget per person (USD)</label><input id="plBudget" type="number" min="300" step="100" value="2000"></div>
+          <div><label for="plDays">Days available</label><input id="plDays" type="number" min="2" max="30" value="7"></div>
+          <div><label for="plMonth">Travel month</label><select id="plMonth"><option value="-1">Any month</option></select></div>
+          <div><label for="plG">Travellers</label><input id="plG" type="number" min="1" max="12" value="2"></div>
+        </div>
+        <div><div class="int-h" id="plIntH">What do you enjoy? Pick any</div>
+          <div class="chips" id="plInt" role="group" aria-labelledby="plIntH">
+            <button type="button" class="chip" aria-pressed="false" data-f="beach">Beach</button>
+            <button type="button" class="chip" aria-pressed="false" data-f="mountain">Mountains</button>
+            <button type="button" class="chip" aria-pressed="false" data-f="city">Cities</button>
+            <button type="button" class="chip" aria-pressed="false" data-f="culture">Culture</button>
+            <button type="button" class="chip" aria-pressed="false" data-f="desert">Desert</button>
+          </div>
+        </div>
+        <button class="plan-go" type="submit">Find my trips</button>
+      </form>
+      <div class="plan-res" id="plRes" aria-live="polite"></div>
+      <p class="plan-note" id="plNote" hidden></p>
+    </div>
+  </section>
+
+  <section class="dz" id="designers">
+    <div class="wrap">
+      <div class="head"><h2>Talk to a travel designer who knows the place</h2></div>
+      <div class="dz-bar">
+        <input id="dzQ" type="search" placeholder="Search by name, place, language or style" aria-label="Search travel designers">
+        <select id="dzR" aria-label="Filter by region">
+          <option value="">All regions</option><option>India</option><option>USA</option><option>Europe</option><option>Asia</option><option>Islands</option>
+        </select>
+      </div>
+      <div class="dz-grid" id="dzGrid"></div>
+      <p class="empty" id="dzEmpty">No designers match that search. Try a country, a language or a travel style.</p>
+      <p class="dz-note">These profiles are sample entries. Replace them with your real team before launch.</p>
+    </div>
+  </section>
+
+  <section class="band" id="journal">
+    <div class="wrap">
+      <blockquote>We came for the sunrise and stayed for the people we met on the way down.</blockquote>
+      <cite>Maya &amp; Tom, Dolomites in September</cite>
+    </div>
+  </section>
+
+  <section class="news" id="contact">
+    <div class="wrap">
+      <div>
+        <h2>Get next season's best trips first</h2>
+        <p>One short email a month with new routes, early-booking offers and a place we think you'll love.</p>
+      </div>
+      <form id="subForm" novalidate>
+        <div class="sub">
+          <input id="email" type="email" placeholder="Your email address" aria-label="Email address" required>
+          <button type="submit">Subscribe</button>
+        </div>
+        <p class="msg" id="msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="policy-sec" id="policies">
+    <div class="wrap">
+      <div class="head"><h2>Our policies, in plain words</h2></div>
+      <p class="intro">Read these before you book. Each opens on its own page.</p>
+      <div class="lgrid">
+        <a class="lcard" href="terms.html">
+          <h3>Terms &amp; Conditions</h3>
+          <p>How booking works, how prices are set, and what you and Wanderly are each responsible for.</p>
+          <span class="go">Read the terms <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="lcard" href="refund.html">
+          <h3>Refund &amp; Cancellation Policy</h3>
+          <p>How to cancel a trip, how much money you get back, and how long a refund takes.</p>
+          <span class="go">See refunds and cancellations <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="lcard" href="privacy.html">
+          <h3>Privacy Policy</h3>
+          <p>What personal information we collect, why we need it, who sees it, and how you can ask us to delete it.</p>
+          <span class="go">Read the privacy policy <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><div class="logo">WANDERLY</div><p>Journeys worth leaving home for.</p></div>
+      <div><h4>Explore</h4><ul><li><a href="#destinations">Destinations</a></li><li><a href="#designers">Designers</a></li><li><a href="#why">Why Wanderly</a></li><li><a href="#journal">Journal</a></li></ul></div>
+      <div><h4>Support</h4><ul><li><a href="#contact">Contact us</a></li><li><a href="terms.html">Terms &amp; Conditions</a></li><li><a href="refund.html">Refund &amp; Cancellation</a></li><li><a href="privacy.html">Privacy Policy</a></li></ul></div>
+    </div>
+    <p class="legal">© 2026 Wanderly Travel. All rights reserved.</p>
+  </div>
+</footer>
+
+
+<dialog class="msgbox" id="authDlg" aria-labelledby="aTitle">
+  <h3 id="aTitle">Sign in to Wanderly</h3>
+  <p id="aSub" style="color:var(--muted);font-size:.92rem;margin-bottom:18px">New here or coming back, continue with your Google account to save your trips and book.</p>
+  <button type="button" class="gbtn" id="gBtn"><b>G</b> Continue with Google</button>
+  <div id="gHost" hidden style="display:none;justify-content:center;min-height:44px"></div>
+  <form id="gForm" hidden novalidate>
+    <p class="hint">Demo mode: add a Google client ID in the script to use real Google sign-in. For now, enter any name and email.</p>
+    <label for="gName">Name</label><input id="gName" autocomplete="name">
+    <label for="gMail">Gmail address</label><input id="gMail" type="email" autocomplete="email">
+    <div class="row"><button type="button" class="aBack">Back</button><button class="send" type="submit">Continue</button></div>
+  </form>
+  <p class="err" id="aErr" role="alert"></p>
+  <div class="row"><button type="button" id="aCancel">Close</button></div>
+</dialog>
+
+<dialog class="msgbox wide" id="coDlg" aria-labelledby="coT">
+  <h3 id="coT">Book your trip</h3>
+  <ol class="steps" id="coSteps"><li class="on">Details</li><li>Payment</li><li>Confirmed</li></ol>
+  <form id="co1" novalidate>
+    <div class="sum"><b id="coTrip"></b><span id="coSub"></span></div>
+    <div class="g2">
+      <div><label for="coDate">Start date</label><input id="coDate" type="date"></div>
+      <div><label for="coG">Travellers</label><input id="coG" type="number" min="1" max="12"></div>
+    </div>
+    <label for="coName">Trip planner's full name</label><input id="coName" autocomplete="name">
+    <label for="coPhone">Trip planner's phone number</label>
+    <div class="phone-row"><select id="coCC" aria-label="Country code"></select><input id="coPhone" type="tel" autocomplete="tel-national" placeholder="Phone number"></div>
+    <p class="hint">Enter the number of the person who planned this trip, not the travel designer. Our designer will call this number to confirm your plan.</p>
+    <label for="coMail">Email (optional)</label><input id="coMail" type="email" autocomplete="email">
+    <label for="coReq">Special requests (optional)</label><textarea id="coReq" placeholder="Dietary needs, celebrations, mobility needs"></textarea>
+    <p class="err" id="co1Err" role="alert"></p>
+    <div class="row"><button type="button" class="coX">Cancel</button><button class="send" type="submit">Continue to payment</button></div>
+  </form>
+  <form id="co2" hidden novalidate>
+    <label style="margin-top:0">Payment option</label>
+    <label class="opt"><input type="radio" name="pay" value="dep" checked><span>Pay a 20% deposit now<small>The balance is due 30 days before departure.</small></span></label>
+    <label class="opt"><input type="radio" name="pay" value="full"><span>Pay in full now<small>Nothing more to pay later.</small></span></label>
+    <label class="opt"><input type="radio" name="pay" value="hold"><span>Hold for 48 hours, pay later<small>We reserve your places without charging you.</small></span></label>
+    <div class="sum" id="coPrice" style="margin-top:16px"></div>
+    <label class="opt"><input type="checkbox" id="coTerms"><span>I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>, <a href="refund.html" target="_blank" rel="noopener">Refund &amp; Cancellation Policy</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a></span></label>
+    <p class="m-note">This demo does not take real payments. Connect a payment provider to charge cards.</p>
+    <p class="err" id="co2Err" role="alert"></p>
+    <div class="row"><button type="button" id="coBack">Back</button><button class="send" type="submit">Confirm booking</button></div>
+  </form>
+  <div id="co3" hidden>
+    <p>Thank you, your booking is saved.</p>
+    <div class="ref" id="coRef"></div>
+    <div class="sum" id="coDone"></div>
+    <div class="row"><button type="button" id="coMy">View my trips</button><button type="button" class="send coX">Close</button></div>
+  </div>
+</dialog>
+
+<dialog class="msgbox wide" id="myDlg" aria-labelledby="myT">
+  <h3 id="myT">My trips</h3>
+  <div id="myList"></div>
+  <div class="row"><button type="button" id="myClose">Close</button></div>
+</dialog>
+<dialog class="msgbox" id="dzDlg" aria-labelledby="dzT">
+  <form id="dzForm">
+    <h3 id="dzT">Message a designer</h3>
+    <p id="dzWho" style="color:var(--muted);font-size:.92rem"></p>
+    <label for="dzName">Your name</label><input id="dzName" required>
+    <label for="dzMail">Email</label><input id="dzMail" type="email" required>
+    <label for="dzMsg">What are you planning?</label><textarea id="dzMsg" placeholder="Where, when and who is travelling"></textarea>
+    <div class="row"><button type="button" id="dzCancel">Cancel</button><button class="send" type="submit">Send message</button></div>
+    <p class="ok" id="dzOk" role="status"></p>
+  </form>
+</dialog>
+<dialog class="modal" id="modal" aria-labelledby="mTitle">
+  <div class="m-scroll" id="mScroll">
+    <div class="m-hero" id="mHero">
+      <button class="m-btn m-close" id="mClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <button class="m-btn m-share" id="mShare" aria-label="Copy link to this trip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button>
+      <button class="m-btn m-prev" id="mPrev" aria-label="Previous destination"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button class="m-btn m-next" id="mNext" aria-label="Next destination"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg></button>
+      <div><h2 id="mTitle"></h2><p id="mTag"></p></div>
+    </div>
+    <div class="m-body">
+      <div class="m-main">
+        <div class="m-gal" id="mGal" role="group" aria-label="Photo previews"></div>
+        <div class="m-facts" id="mFacts"></div>
+        <p id="mDesc"></p>
+        <h3>Highlights</h3>
+        <ul class="m-hl" id="mHl"></ul>
+        <h3>Key details</h3>
+        <dl class="m-kd" id="mKd"></dl>
+        <p class="m-note">Entry rules and prices change. We confirm the latest details with you before you pay.</p>
+        <h3>A sample week</h3>
+        <div class="m-days" id="mDays"></div>
+        <h3>Traveller reviews</h3>
+        <div class="rv-sum" id="rvSum"></div>
+        <div id="rvList"></div>
+        <form class="rv-form" id="rvForm" novalidate>
+          <h4>Share your experience</h4>
+          <div class="stars" id="rvStars" role="group" aria-label="Rating"></div>
+          <textarea id="rvText" placeholder="What did you love? What should others know?" maxlength="600" aria-label="Your review"></textarea>
+          <div class="rv-err" id="rvErr" role="alert"></div>
+          <button class="go2" type="submit">Post review</button>
+          <p class="small">Sign in with Google to post. In this version, reviews are saved on this device only.</p>
+        </form>
+      </div>
+      <form class="m-book" id="bookForm">
+        <span class="from">From</span>
+        <div class="big" id="bPrice"></div><span class="from">per person</span>
+        <label for="bMonth">Travel month</label>
+        <select id="bMonth"></select>
+        <label id="bGl">Travellers</label>
+        <div class="step" role="group" aria-labelledby="bGl">
+          <button type="button" id="bMinus" aria-label="Fewer travellers">−</button>
+          <b id="bGuests" aria-live="polite">2</b>
+          <button type="button" id="bPlus" aria-label="More travellers">+</button>
+        </div>
+        <div class="total"><span>Estimated total</span><b id="bTotal"></b></div>
+        <button class="go" type="submit">Book this trip</button>
+        <p class="ok" id="bOk" role="status">No payment is taken until you confirm with your designer.</p>
+      </form>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const IMG = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1000&q=75`;
+const trips = [
+  {n:"Bali, Indonesia",tag:"Rice terraces, temples and slow beach days",p:1290,t:["beach","culture"],i:"photo-1537996194471-e657df975ab4",g:["photo-1518548419970-58e3b4079ab2", "photo-1506929562872-bb421503ef21"],k:{"cur": "Indonesian rupiah (IDR)", "lang": "Indonesian, Balinese; English in tourist areas", "tz": "WITA, UTC+8", "fly": "Fly into Denpasar (DPS); transfers are included", "entry": "Many visitors get a visa on arrival or an e-visa; passport valid for 6+ months", "wx": "Warm all year; the dry season runs April to October", "pack": "Light clothes, a sarong for temples, reef-safe sunscreen"},days:"9 days",best:"Apr – Oct",size:"Up to 10",
+   d:"Split your time between the green hills of Ubud and the quiet beaches of the south coast, with a local host who knows which temples are calm at sunrise.",
+   h:["Sunrise walk through Tegallalang terraces","Private cooking class in a village home","Temple visit with a local guide","Two beach days with no schedule"],
+   it:[["Days 1–3","Ubud: rice fields, markets and a cooking class"],["Days 4–6","Highlands: waterfalls, coffee farms and the sunrise walk"],["Days 7–9","South coast: beach stay and a farewell dinner"]]},
+  {n:"Cinque Terre, Italy",tag:"Pastel villages on the Ligurian cliffs",p:1640,t:["beach","culture"],i:"photo-1516483638261-f4dbaf036963",g:["photo-1534113414509-0eec2bfb493f", "photo-1523906834658-6e24ef2386f9"],k:{"cur": "Euro (EUR)", "lang": "Italian; English in most hotels", "tz": "CET, UTC+1 (UTC+2 in summer)", "fly": "Fly into Pisa (PSA) or Genoa (GOA), then take the train", "entry": "Citizens of many countries can visit visa-free for short stays under Schengen rules; check yours before booking.", "wx": "Mild springs and autumns, hot and busy in July and August", "pack": "Sturdy walking shoes, a swimsuit, a small day bag"},days:"7 days",best:"May – Jun, Sep",size:"Up to 8",
+   d:"Five villages linked by cliff paths, trains and ferries. We time every walk and meal so you miss the day-trip crowds.",
+   h:["Cliff walk from Monterosso to Vernazza","Seafood lunch on a harbour terrace","Evening ferry along the coast","Wine tasting at a terraced vineyard"],
+   it:[["Days 1–2","Arrive in Monterosso and settle into your stay"],["Days 3–5","Walk the villages, swim and taste local wine"],["Days 6–7","Portovenere by boat, then a slow last dinner"]]},
+  {n:"Swiss Alps",tag:"Lakes, trains and snow-lined ridges",p:2190,t:["mountain"],i:"photo-1476514525535-07fb3b4ae5f1",g:["photo-1531366936337-7c912a4589a7", "photo-1464822759023-fed622ff2c3b"],k:{"cur": "Swiss franc (CHF)", "lang": "German, French, Italian; English widely spoken", "tz": "CET, UTC+1 (UTC+2 in summer)", "fly": "Fly into Zurich (ZRH); rail passes are included", "entry": "Citizens of many countries can visit visa-free for short stays under Schengen rules; check yours before booking.", "wx": "Cool in summer, below freezing in winter; weather changes fast in the mountains", "pack": "Layers, a rain jacket, hiking boots or ski gear"},days:"8 days",best:"Jun – Sep, Dec – Mar",size:"Up to 12",
+   d:"Scenic trains, lakeside towns and high mountain paths. Summer brings hiking, winter brings skiing, and the stays stay warm all year.",
+   h:["Glacier Express scenic rail journey","Day hike above the tree line","Swim or kayak on a clear alpine lake","Cheese and chocolate tasting in a mountain village"],
+   it:[["Days 1–3","Lucerne and the lakes"],["Days 4–6","Zermatt: high trails or ski days"],["Days 7–8","Interlaken and a final train ride"]]},
+  {n:"Paris, France",tag:"Cafés, galleries and long river walks",p:1480,t:["city","culture"],i:"photo-1502602898657-3e91760cbb34",g:["photo-1499856871958-5b9627545d1a", "photo-1431274172761-fca41d930114"],k:{"cur": "Euro (EUR)", "lang": "French; English in most hotels and museums", "tz": "CET, UTC+1 (UTC+2 in summer)", "fly": "Fly into Paris Charles de Gaulle (CDG)", "entry": "Citizens of many countries can visit visa-free for short stays under Schengen rules; check yours before booking.", "wx": "Mild spring and autumn; hot summers; cold, grey winters", "pack": "Comfortable shoes, a light jacket, a day bag"},days:"5 days",best:"Apr – Jun, Sep – Oct",size:"Up to 8",
+   d:"A slower Paris: early museum entry, neighbourhood food walks and evenings on the Seine instead of queues.",
+   h:["Early entry to the Louvre or Orsay","Morning market and bakery walk in Le Marais","Day trip to Versailles by train","Dinner cruise on the Seine"],
+   it:[["Days 1–2","Left Bank, cafés and the first museum morning"],["Days 3–4","Montmartre, markets and Versailles"],["Day 5","Free morning, then a farewell dinner"]]},
+  {n:"Kyoto, Japan",tag:"Temples, tea houses and quiet lanes",p:2350,t:["city","culture"],i:"photo-1493976040374-85c8e12f0c0e",g:["photo-1528360983277-13d401cdc186", "photo-1545569341-9eb8b30979d9"],k:{"cur": "Japanese yen (JPY); bring some cash", "lang": "Japanese; limited English outside major sites", "tz": "JST, UTC+9", "fly": "Fly into Osaka Kansai (KIX), then a 75-minute train", "entry": "Many nationalities can visit visa-free for short stays; check yours", "wx": "Cherry blossoms in late March and April, red leaves in November", "pack": "Slip-on shoes for temples, a small coin purse, a pocket Wi-Fi or eSIM"},days:"10 days",best:"Mar – Apr, Nov",size:"Up to 8",
+   d:"Old streets, tea ceremonies and mountain temples, with time in Osaka and Nara. We book the quiet hours at the busiest sites.",
+   h:["Dawn visit to Fushimi Inari","Private tea ceremony with a host","Stay one night in a traditional ryokan","Day trip to Nara's deer park"],
+   it:[["Days 1–4","Kyoto: temples, gardens and the tea ceremony"],["Days 5–7","Nara, Osaka and a ryokan night"],["Days 8–10","Arashiyama, bamboo paths and a farewell kaiseki dinner"]]},
+  {n:"Maldives",tag:"Overwater stays and clear lagoons",p:3120,t:["beach"],i:"photo-1507525428034-b723cf961d3e",g:["photo-1559827260-dc66d52bef19", "photo-1473116763249-2faaef81ccda"],k:{"cur": "Maldivian rufiyaa (MVR); US dollars widely accepted", "lang": "Dhivehi; English at resorts", "tz": "MVT, UTC+5", "fly": "Fly into Velana International (MLE), then a seaplane or boat", "entry": "A free 30-day visa on arrival is given to most visitors", "wx": "Warm all year; the dry season runs November to April", "pack": "Swimwear, reef-safe sunscreen, a snorkel mask"},days:"6 days",best:"Nov – Apr",size:"Up to 6",
+   d:"A small island, a lagoon and nothing on the calendar. Snorkel, paddle or do nothing, with boat transfers and meals sorted for you.",
+   h:["Overwater villa with lagoon steps","Guided snorkel over a house reef","Sandbank picnic by boat","Sunset dolphin cruise"],
+   it:[["Day 1","Seaplane transfer and check-in"],["Days 2–5","Snorkelling, island trips and spa time"],["Day 6","Slow morning, then fly home"]]},
+  {n:"Dolomites, Italy",tag:"Alpine hikes and mountain huts",p:1760,t:["mountain"],i:"photo-1506905925346-21bda4d32df4",g:["photo-1519681393784-d120267933ba", "photo-1454496522488-7a8e488e8606"],k:{"cur": "Euro (EUR)", "lang": "Italian, German, Ladin; English in hotels", "tz": "CET, UTC+1 (UTC+2 in summer)", "fly": "Fly into Venice (VCE) or Innsbruck (INN), then a shuttle", "entry": "Citizens of many countries can visit visa-free for short stays under Schengen rules; check yours before booking.", "wx": "Summer days are mild; evenings at huts get cold; snow can fall early", "pack": "Broken-in hiking boots, layers, a headlamp, a sleeping-bag liner"},days:"7 days",best:"Jun – Sep",size:"Up to 10",
+   d:"Hut-to-hut walks beneath pale limestone peaks. Your luggage moves by car while you walk, and every night ends with a hot meal.",
+   h:["Tre Cime di Lavaredo loop","Sunrise from a mountain hut","Cable-car day for easier views","Ladin food and wine evening"],
+   it:[["Days 1–2","Cortina and acclimatisation walks"],["Days 3–5","Hut-to-hut trail with luggage transfer"],["Days 6–7","Seceda ridge and a farewell dinner"]]},
+  {n:"Pacific Coast Road Trip",tag:"Cliffs, forests and roadside diners",p:1890,t:["mountain","city"],i:"photo-1469854523086-cc02fe5d8800",g:["photo-1449034446853-66c86144b0ad", "photo-1500530855697-b586d89ba3ee"],k:{"cur": "US dollar (USD)", "lang": "English", "tz": "Pacific Time, UTC−8 (UTC−7 in summer)", "fly": "Fly into San Francisco (SFO), out of Seattle (SEA)", "entry": "Visa or ESTA depending on nationality; apply before travel", "wx": "Cool and foggy on the coast, warmer inland, rain likely in the north", "pack": "Layers, a rain jacket, a valid driving licence"},days:"12 days",best:"May – Oct",size:"Up to 6",
+   d:"Drive from San Francisco to Seattle on Highway 1 and the Oregon coast. Routes, stays and the best viewpoints are planned, and the pace is yours.",
+   h:["Big Sur coastal drive","Redwood forest walk","Oregon sea stacks at low tide","Portland food-cart lunch"],
+   it:[["Days 1–4","San Francisco to Big Sur"],["Days 5–8","Redwoods and the Oregon coast"],["Days 9–12","Portland and Seattle"]]}
+  ,
+  {n:"Grand Canyon & Sedona, Arizona",tag:"Red rock trails and a canyon a mile deep",p:1520,t:["mountain","desert"],i:"photo-1474044159687-1ee9f3a51722",g:["photo-1527333656061-ca7adf608ae1", "photo-1509316785289-025f5b846b35"],k:{"cur": "US dollar (USD)", "lang": "English", "tz": "MST, UTC−7; Arizona skips daylight saving", "fly": "Fly into Phoenix (PHX) or Flagstaff (FLG), then drive", "entry": "Visa or ESTA depending on nationality; apply before travel", "wx": "Hot summers; cold nights and some snow on the rim in winter", "pack": "Sun hat, at least 3 litres of water capacity, sturdy shoes"},days:"7 days",best:"Mar – May, Sep – Nov",size:"Up to 10",
+   d:"Start with sunrise on the Grand Canyon rim, then move to Sedona's red rock trails. Easy viewpoints and longer hikes are both on the plan.",
+   h:["Sunrise at Mather Point","Rim-to-river day hike for stronger walkers","Jeep tour through Sedona's red rocks","Stargazing night in the high desert"],
+   it:[["Days 1–3","Grand Canyon South Rim: viewpoints and a guided hike"],["Days 4–6","Sedona: red rock trails and a jeep tour"],["Day 7","Slow morning in Flagstaff, then depart"]]},
+  {n:"Antelope Canyon & Monument Valley, Arizona",tag:"Slot canyons and desert towers at golden hour",p:1680,t:["desert","culture"],i:"photo-1527333656061-ca7adf608ae1",g:["photo-1474044159687-1ee9f3a51722", "photo-1509316785289-025f5b846b35"],k:{"cur": "US dollar (USD)", "lang": "English; Navajo spoken locally", "tz": "MST, UTC−7; Navajo Nation lands observe daylight saving", "fly": "Fly into Phoenix (PHX) or Las Vegas (LAS), then drive", "entry": "Visa or ESTA depending on nationality; a Navajo Nation permit is included", "wx": "Very hot summers; cold winter mornings; flash-flood risk in monsoon season", "pack": "Sun protection, closed shoes, a camera bag that zips shut"},days:"6 days",best:"Apr – Oct",size:"Up to 8",
+   d:"Walk through glowing sandstone slot canyons with a Navajo guide, then watch the sun set over Monument Valley's tall rock towers.",
+   h:["Guided Antelope Canyon light-beam tour","Horseshoe Bend at sunset","Navajo-led Monument Valley drive","Overnight stay inside the valley"],
+   it:[["Days 1–2","Page: slot canyons and Horseshoe Bend"],["Days 3–4","Monument Valley with a Navajo guide"],["Days 5–6","Lake Powell boat day, then depart"]]},
+  {n:"Jaipur & Rajasthan, India",tag:"Palaces, forts and bazaars in the Pink City",p:1190,t:["city","culture"],i:"photo-1477587458883-47145ed94245",g:["photo-1587474260584-136574528ed5", "photo-1524492412937-b28074a5d7da"],k:{"cur": "Indian rupee (INR)", "lang": "Hindi, Rajasthani; English widely spoken", "tz": "IST, UTC+5:30", "fly": "Fly into Jaipur (JAI) or Delhi (DEL)", "entry": "An e-Visa is available to many nationalities; apply online before you fly.", "wx": "Pleasant from October to March; extremely hot from April to June", "pack": "Light cotton clothes that cover shoulders and knees, a scarf, sun hat"},days:"9 days",best:"Oct – Mar",size:"Up to 10",
+   d:"Move between hilltop forts, palace hotels and busy bazaars, with local guides and comfortable drives between cities.",
+   h:["Sunrise at Amber Fort","Block-printing workshop in a village","Camel ride and dinner in the Thar Desert","Stay in a restored palace in Udaipur"],
+   it:[["Days 1–3","Jaipur: Amber Fort, City Palace and the bazaars"],["Days 4–6","Jodhpur and a desert camp near Jaisalmer"],["Days 7–9","Udaipur: lake palaces and a farewell dinner"]]},
+  {n:"Agra & the Taj Mahal, India",tag:"The Taj at dawn and Mughal Agra",p:790,t:["city","culture"],i:"photo-1564507592333-c60657eea523",g:["photo-1524492412937-b28074a5d7da", "photo-1587474260584-136574528ed5"],k:{"cur": "Indian rupee (INR)", "lang": "Hindi, Urdu; English widely spoken", "tz": "IST, UTC+5:30", "fly": "Fly into Delhi (DEL), then a train or a 3-hour drive", "entry": "An e-Visa is available to many nationalities; apply online before you fly.", "wx": "Best from October to March; the Taj is closed on Fridays", "pack": "Modest clothes, slip-on shoes, a scarf, a small bag (large bags are not allowed in)"},days:"4 days",best:"Oct – Mar",size:"Up to 12",
+   d:"A short trip built around the Taj Mahal at sunrise, plus Agra Fort and the empty streets of Fatehpur Sikri.",
+   h:["Taj Mahal at sunrise before the crowds","Agra Fort with a historian guide","Fatehpur Sikri by morning light","Street-food walk through old Agra"],
+   it:[["Day 1","Arrive in Delhi and drive or take the train to Agra"],["Day 2","Taj Mahal at dawn, Agra Fort and the old city"],["Days 3–4","Fatehpur Sikri, then return to Delhi"]]},
+  {n:"Kerala Backwaters, India",tag:"Houseboats, spice hills and calm water",p:1060,t:["beach","culture"],i:"photo-1602216056096-3b40cc0c9944",g:["photo-1593693397690-362cb9666fc2", "photo-1506461883276-594a12b11cf3"],k:{"cur": "Indian rupee (INR)", "lang": "Malayalam; English widely spoken", "tz": "IST, UTC+5:30", "fly": "Fly into Kochi (COK)", "entry": "An e-Visa is available to many nationalities; apply online before you fly.", "wx": "Warm and humid; monsoon from June to September", "pack": "Light cotton clothes, insect repellent, a rain jacket"},days:"8 days",best:"Oct – Mar",size:"Up to 8",
+   d:"Drift through the Alleppey backwaters on a private houseboat, walk through tea and spice hills in Munnar, and finish by the sea.",
+   h:["Overnight on a private houseboat","Tea estate walk in Munnar","Kathakali dance evening in Kochi","Home-cooked Kerala meal with a local family"],
+   it:[["Days 1–2","Kochi: old port, spice markets and a dance show"],["Days 3–5","Munnar tea hills and a spice garden"],["Days 6–8","Alleppey houseboat, then a beach day"]]},
+  {n:"Goa, India",tag:"Beaches, Portuguese lanes and seafood",p:890,t:["beach"],i:"photo-1512343879784-a960bf40e7f2",g:["photo-1519046904884-53103b34b206", "photo-1473116763249-2faaef81ccda"],k:{"cur": "Indian rupee (INR)", "lang": "Konkani, Hindi, English", "tz": "IST, UTC+5:30", "fly": "Fly into Goa Dabolim (GOI) or Mopa (GOX)", "entry": "An e-Visa is available to many nationalities; apply online before you fly.", "wx": "Dry and pleasant from November to February; heavy monsoon from June to September", "pack": "Swimwear, sunscreen, sandals, one smart-casual outfit"},days:"6 days",best:"Nov – Feb",size:"Up to 10",
+   d:"Quiet beaches in the south, old Portuguese streets in Panjim and long seafood lunches. Pick calm or lively, as the trip suits both.",
+   h:["Sunrise swim at a quiet southern beach","Heritage walk through Fontainhas","Spice plantation lunch","Fresh seafood at a beach shack"],
+   it:[["Days 1–2","North Goa: markets, forts and beaches"],["Days 3–4","Panjim and the old Portuguese quarter"],["Days 5–6","South Goa: quiet beaches and a farewell dinner"]]},
+  {n:"Varanasi, India",tag:"Ganges ghats, evening prayers and old lanes",p:840,t:["city","culture"],i:"photo-1561361513-2d000a50f0dc",g:["photo-1524492412937-b28074a5d7da", "photo-1587474260584-136574528ed5"],k:{"cur": "Indian rupee (INR)", "lang": "Hindi, Bhojpuri; English in hotels", "tz": "IST, UTC+5:30", "fly": "Fly into Varanasi (VNS)", "entry": "An e-Visa is available to many nationalities; apply online before you fly.", "wx": "Cool and dry from October to March; very hot in summer", "pack": "Modest clothes, slip-on shoes, a scarf, hand sanitiser"},days:"5 days",best:"Oct – Mar",size:"Up to 8",
+   d:"One of the world's oldest living cities. Take a boat on the Ganges at dawn, watch the evening aarti and wander the narrow lanes with a local guide.",
+   h:["Dawn boat ride along the ghats","Evening Ganga aarti ceremony","Silk weaving workshop","Day trip to Sarnath"],
+   it:[["Days 1–2","Ghats, old lanes and the evening aarti"],["Day 3","Sarnath and a silk weaving visit"],["Days 4–5","Music evening, boat ride and depart"]]},
+  {n:"Ladakh, India",tag:"High passes, blue lakes and mountain monasteries",p:1480,t:["mountain","culture"],i:"photo-1626621341517-bbf3d9990a23",g:["photo-1464822759023-fed622ff2c3b", "photo-1454496522488-7a8e488e8606"],k:{"cur": "Indian rupee (INR)", "lang": "Ladakhi, Hindi; English in hotels", "tz": "IST, UTC+5:30", "fly": "Fly into Leh (IXL); roads are open from about June to September", "entry": "An e-Visa is available to many nationalities; apply online before you fly. Some areas need an Inner Line Permit, which we arrange.", "wx": "Strong sun, cold nights, thin air above 3,500 m", "pack": "Warm layers, sunglasses, sunscreen, altitude medicine from your doctor"},days:"10 days",best:"Jun – Sep",size:"Up to 8",
+   d:"Cross some of the highest roads in the world to reach quiet monasteries and bright blue lakes. We build in rest days so your body adjusts to the altitude.",
+   h:["Monastery visits at Thiksey and Hemis","Overnight by Pangong Lake","Drive over Khardung La","Homestay with a Ladakhi family"],
+   it:[["Days 1–3","Leh: rest days to adjust to the altitude"],["Days 4–7","Nubra Valley and Pangong Lake"],["Days 8–10","Monasteries, a homestay and depart from Leh"]]},
+  {"n": "Banff & Canadian Rockies, Canada", "tag": "Turquoise lakes and snow-capped peaks", "p": 2240, "t": ["mountain"], "i": "photo-1503614472-8c93d56e92ce", "g": ["photo-1464822759023-fed622ff2c3b", "photo-1454496522488-7a8e488e8606"], "k": {"cur": "Canadian dollar (CAD); cards accepted almost everywhere", "lang": "English, French", "tz": "MT, UTC-7", "fly": "Fly into Calgary (YYC), then a 90-minute drive", "entry": "Many visitors need an eTA or visa; check yours", "wx": "Warm days for hiking in July and August, snow from November", "pack": "Layers, bear spray (rented locally), sturdy walking shoes"}, "days": "8 days", "best": "Jun – Sep", "size": "Up to 10", "d": "Glacier-fed lakes, wildlife and mountain towns, with easy lakeside walks and longer trails to choose from.", "h": ["Canoe on Moraine Lake at sunrise", "Icefields Parkway scenic drive", "Gondola ride above Banff town", "Soak in the Banff Upper Hot Springs"], "it": [["Days 1–3", "Banff town, Lake Minnewanka and the gondola"], ["Days 4–6", "Lake Louise, Moraine Lake and the Icefields Parkway"], ["Days 7–8", "Jasper or Canmore, then depart"]]},
+  {"n": "Annapurna, Nepal", "tag": "Himalayan trails and tea-house villages", "p": 1380, "t": ["mountain", "culture"], "i": "photo-1544735716-392fe2489ffa", "g": ["photo-1464822759023-fed622ff2c3b", "photo-1519681393784-d120267933ba"], "k": {"cur": "Nepalese rupee (NPR); carry cash for the trail", "lang": "Nepali; English in tourist areas", "tz": "NPT, UTC+5:45", "fly": "Fly into Kathmandu (KTM), then Pokhara by road or a short flight", "entry": "Visa on arrival for most visitors; trekking permits arranged by us", "wx": "Clear skies and views in October and November, rhododendrons in April", "pack": "Broken-in boots, warm layers, a refillable bottle, trekking poles"}, "days": "11 days", "best": "Mar – May, Oct – Nov", "size": "Up to 8", "d": "A guided trek between small villages with warm tea-house stays, plus time in Kathmandu and Pokhara before and after.", "h": ["Sunrise over the Annapurna range from Poon Hill", "Stays in family-run tea houses", "Kathmandu's old temples with a local guide", "Lakeside rest days in Pokhara"], "it": [["Days 1–2", "Kathmandu: temples and trek briefing"], ["Days 3–8", "Guided trek through villages and forests"], ["Days 9–11", "Pokhara rest days, then depart"]]},
+  {"n": "Norwegian Fjords, Norway", "tag": "Sheer cliffs, waterfalls and quiet villages", "p": 2680, "t": ["mountain"], "i": "photo-1520769669658-f07657f5a307", "g": ["photo-1531366936337-7c912a4589a7", "photo-1476514525535-07fb3b4ae5f1"], "k": {"cur": "Norwegian krone (NOK); cards accepted almost everywhere", "lang": "Norwegian; English widely spoken", "tz": "CET, UTC+1", "fly": "Fly into Bergen (BGO)", "entry": "Schengen rules apply", "wx": "Long daylight in June and July, northern lights from October", "pack": "Waterproof jacket, warm layers, a swimsuit for fjord dips"}, "days": "8 days", "best": "May – Sep", "size": "Up to 10", "d": "Fjord cruises, mountain train rides and small waterfront villages. Summer brings midnight-sun evenings.", "h": ["Cruise Nærøyfjord, a UNESCO-listed fjord", "Flåm Railway through the mountains", "Hike to the Trolltunga viewpoint or a gentler option", "Stay in a fjord-side cabin"], "it": [["Days 1–2", "Bergen: harbour, funicular and fish market"], ["Days 3–5", "Sognefjord, Flåm and the fjord cruise"], ["Days 6–8", "Geirangerfjord and Ålesund, then depart"]]},
+  {"n": "Spiti & Manali, Himachal, India", "tag": "High desert valleys and Buddhist monasteries", "p": 1120, "t": ["mountain", "culture"], "i": "photo-1593181629936-11c609b8db9b", "g": ["photo-1626621341517-bbf3d9990a23", "photo-1506905925346-21bda4d32df4"], "k": {"cur": "Indian rupee (INR); few ATMs in Spiti, so carry cash", "lang": "Hindi, Pahari, Tibetan; English in Manali", "tz": "IST, UTC+5:30", "fly": "Fly into Chandigarh (IXC), then a long mountain drive", "entry": "E-visa for most visitors; permits arranged by us", "wx": "Roads open from June to October, snow closes passes in winter", "pack": "Warm layers, sun protection, altitude medicine from your doctor"}, "days": "9 days", "best": "Jun – Oct", "size": "Up to 8", "d": "Drive from green Manali into the stark Spiti Valley, with ancient monasteries and homestays along the way.", "h": ["Key Monastery at sunrise", "Drive over the high Kunzum Pass", "Homestay with a Spitian family", "Stargazing in one of India's clearest skies"], "it": [["Days 1–2", "Manali: old town and Solang Valley"], ["Days 3–7", "Kunzum Pass, Kaza, Key and Langza villages"], ["Days 8–9", "Return drive and depart"]]},
+  {"n": "New York City, USA", "tag": "Skyline views, museums and neighbourhood food", "p": 1750, "t": ["city", "culture"], "i": "photo-1496442226666-8d4d0e62e6e9", "g": ["photo-1534430480872-3498386e7856", "photo-1485871981521-5b1fd3805eee"], "k": {"cur": "US dollar (USD); tipping is expected", "lang": "English; many languages spoken", "tz": "ET, UTC-5", "fly": "Fly into JFK, Newark (EWR) or LaGuardia (LGA)", "entry": "ESTA or a US visa for most visitors", "wx": "Pleasant in spring and autumn, snowy in January", "pack": "Comfortable walking shoes, a portable charger, a light rain jacket"}, "days": "6 days", "best": "Apr – Jun, Sep – Nov", "size": "Up to 8", "d": "The city's biggest sights and its quieter corners, with food walks through Brooklyn, Queens and Chinatown.", "h": ["Sunset from a rooftop above Manhattan", "Early entry to the Met or MoMA", "Food walk through Queens", "Walk the Brooklyn Bridge at dawn"], "it": [["Days 1–2", "Midtown, Central Park and a Broadway evening"], ["Days 3–4", "Museums and Lower Manhattan"], ["Days 5–6", "Brooklyn, food walk and a final harbour cruise"]]},
+  {"n": "Istanbul, Turkey", "tag": "Where two continents meet, with bazaars and the Bosphorus", "p": 1190, "t": ["city", "culture"], "i": "photo-1524231757912-21f4fe3a7200", "g": ["photo-1541432901042-2d8bd64b4a9b", "photo-1527838832700-5059252407fa"], "k": {"cur": "Turkish lira (TRY); cards widely accepted", "lang": "Turkish; English in tourist areas", "tz": "TRT, UTC+3", "fly": "Fly into Istanbul (IST)", "entry": "E-visa for many visitors; check yours", "wx": "Mild in spring and autumn, hot in July and August", "pack": "Modest clothes for mosque visits, a scarf, comfortable shoes"}, "days": "6 days", "best": "Apr – Jun, Sep – Nov", "size": "Up to 10", "d": "Mosques, palaces and spice markets, with ferry rides across the Bosphorus between Europe and Asia.", "h": ["Hagia Sophia and the Blue Mosque at quiet hours", "Ferry across the Bosphorus", "Spice bazaar tasting with a local", "Turkish bath experience in an old hammam"], "it": [["Days 1–2", "Sultanahmet: mosques, Topkapi Palace and the cisterns"], ["Days 3–4", "Grand Bazaar, Galata and a Bosphorus cruise"], ["Days 5–6", "Asian side food walk and depart"]]},
+  {"n": "Barcelona, Spain", "tag": "Gaudí buildings, tapas and city beaches", "p": 1380, "t": ["city", "culture", "beach"], "i": "photo-1583422409516-2895a77efded", "g": ["photo-1539037116277-4db20889f2d4", "photo-1523531294919-4bcd7c65e216"], "k": {"cur": "Euro (EUR)", "lang": "Spanish and Catalan; English in tourist areas", "tz": "CET, UTC+1", "fly": "Fly into Barcelona (BCN)", "entry": "Schengen rules apply", "wx": "Warm and sunny from May to October, mild winters", "pack": "Light layers, a sun hat, a small bag that closes (pickpockets)"}, "days": "5 days", "best": "Apr – Jun, Sep – Oct", "size": "Up to 10", "d": "Sagrada Família, the Gothic Quarter and the seafront, with tapas evenings and a day trip into the hills.", "h": ["Skip-the-line Sagrada Família visit", "Tapas crawl through El Born", "Sunset at Park Güell", "Half-day at the beach or a Montserrat day trip"], "it": [["Days 1–2", "Gothic Quarter, La Rambla and the Picasso Museum"], ["Days 3–4", "Gaudí buildings and the Montserrat day trip"], ["Day 5", "Beach morning, then depart"]]},
+  {"n": "Singapore", "tag": "Gardens, hawker food and neon skylines", "p": 1860, "t": ["city", "culture"], "i": "photo-1525625293386-3f8f99389edd", "g": ["photo-1496939376851-89342e90adcd", "photo-1565967511849-76a60a516170"], "k": {"cur": "Singapore dollar (SGD); cards accepted widely", "lang": "English, Mandarin, Malay, Tamil", "tz": "SGT, UTC+8", "fly": "Fly into Changi (SIN), 20 minutes from the centre", "entry": "Visa-free or e-visa depending on nationality; check yours", "wx": "Warm and humid all year, with short afternoon showers", "pack": "Light cotton clothes, a compact umbrella, a cardigan for the cold indoors"}, "days": "5 days", "best": "Feb – Apr, Jul – Sep", "size": "Up to 8", "d": "A clean, walkable city of food courts, gardens and neighbourhoods like Little India and Kampong Glam.", "h": ["Gardens by the Bay light show", "Hawker centre food tour", "Walk through Little India and Chinatown", "Night Safari or a Sentosa beach afternoon"], "it": [["Days 1–2", "Marina Bay, Gardens by the Bay and the skyline"], ["Days 3–4", "Little India, Chinatown and the food tour"], ["Day 5", "Sentosa or the Botanic Gardens, then depart"]]},
+  {"n": "Marrakech, Morocco", "tag": "Souks, riads and the Atlas foothills", "p": 1090, "t": ["city", "culture", "desert"], "i": "photo-1539020140153-e479b8c22e70", "g": ["photo-1597212618440-806262de4f6b", "photo-1489749798305-4fea3ae63d43"], "k": {"cur": "Moroccan dirham (MAD); carry cash for the souks", "lang": "Arabic, French; some English", "tz": "WET, UTC+1", "fly": "Fly into Marrakech Menara (RAK)", "entry": "Many visitors can stay visa-free for short trips; check yours", "wx": "Mild in spring and autumn, very hot in July and August", "pack": "Modest, breathable clothes, a scarf, comfortable flat shoes"}, "days": "6 days", "best": "Mar – May, Sep – Nov", "size": "Up to 10", "d": "Stay in a traditional riad, walk the medina with a local guide, and spend a night in the Agafay desert.", "h": ["Medina walk with a local guide", "Stay in a restored riad", "Cooking class with a market visit", "Sunset camel ride and desert camp"], "it": [["Days 1–3", "Medina, Jemaa el-Fnaa square and the Majorelle Garden"], ["Days 4–5", "Atlas foothills and an Agafay desert night"], ["Day 6", "Slow morning, then depart"]]},
+  {"n": "Angkor Wat & Siem Reap, Cambodia", "tag": "Temple ruins in the jungle at sunrise", "p": 980, "t": ["culture"], "i": "photo-1563492065599-3520f775eeed", "g": ["photo-1528181304800-259b08848526", "photo-1508009603885-50cf7c579365"], "k": {"cur": "Cambodian riel (KHR); US dollars are widely used", "lang": "Khmer; English in tourist areas", "tz": "ICT, UTC+7", "fly": "Fly into Siem Reap (SAI)", "entry": "E-visa for most visitors", "wx": "Driest and coolest from November to February, rainy season from June", "pack": "Light long sleeves for temples, a hat, sturdy sandals, insect repellent"}, "days": "5 days", "best": "Nov – Mar", "size": "Up to 10", "d": "Explore Angkor Wat, Bayon and Ta Prohm with a licensed guide, with early starts to beat the heat and the crowds.", "h": ["Sunrise at Angkor Wat", "Ta Prohm's tree-wrapped ruins", "Boat visit to a floating village", "Khmer cooking class in Siem Reap"], "it": [["Days 1–3", "Angkor Wat, Bayon, Ta Prohm and a sunset hill"], ["Day 4", "Banteay Srei and a countryside tuk-tuk tour"], ["Day 5", "Tonlé Sap lake, then depart"]]},
+  {"n": "Petra & Wadi Rum, Jordan", "tag": "Rose-red rock city and a desert camp", "p": 1640, "t": ["culture", "desert"], "i": "photo-1579606032821-4e6161c81bd3", "g": ["photo-1548786811-dd6e453ccca7", "photo-1580834341580-8c17a3a630ca"], "k": {"cur": "Jordanian dinar (JOD)", "lang": "Arabic; English widely spoken", "tz": "EET, UTC+2 (UTC+3 in summer)", "fly": "Fly into Amman (AMM)", "entry": "Visa on arrival for many visitors, or the Jordan Pass; check yours", "wx": "Pleasant in spring and autumn, very hot in summer", "pack": "Sun hat, closed shoes for walking on sand, a scarf for the wind"}, "days": "7 days", "best": "Mar – May, Sep – Nov", "size": "Up to 10", "d": "Walk through the narrow gorge into Petra, float in the Dead Sea and sleep under the stars in Wadi Rum.", "h": ["Petra by day and by candlelight", "Jeep tour through Wadi Rum", "Night in a Bedouin-style desert camp", "Float in the Dead Sea"], "it": [["Days 1–2", "Amman and the ancient city of Jerash"], ["Days 3–4", "Petra with a licensed guide"], ["Days 5–7", "Wadi Rum camp and the Dead Sea, then depart"]]},
+  {"n": "Cairo & the Nile, Egypt", "tag": "Pyramids, temples and a Nile cruise", "p": 1520, "t": ["culture", "desert"], "i": "photo-1539650116574-8efeb43e2750", "g": ["photo-1568322445389-f64ac2515020", "photo-1572252009286-268acec5ca0a"], "k": {"cur": "Egyptian pound (EGP); carry small notes for tips", "lang": "Arabic; English in tourist areas", "tz": "EET, UTC+2", "fly": "Fly into Cairo (CAI)", "entry": "E-visa or visa on arrival for many visitors; check yours", "wx": "Cool and clear from October to April, very hot in summer", "pack": "Light long layers, a hat, sunscreen, a scarf for sun and wind"}, "days": "9 days", "best": "Oct – Apr", "size": "Up to 12", "d": "The Giza pyramids, the Egyptian Museum, then a Nile cruise between Luxor and Aswan with temple stops.", "h": ["Giza pyramids at opening time", "Valley of the Kings with a guide", "Felucca sail on the Nile at sunset", "Abu Simbel temples at dawn"], "it": [["Days 1–3", "Cairo: pyramids, museum and Islamic Cairo"], ["Days 4–7", "Luxor and a Nile cruise to Aswan"], ["Days 8–9", "Abu Simbel, then depart"]]},
+  {"n": "Santorini, Greece", "tag": "White villages above a deep blue caldera", "p": 2090, "t": ["beach", "culture"], "i": "photo-1570077188670-e3a8d69ac5ff", "g": ["photo-1533105079780-92b9be482077", "photo-1469796466635-455ede028aca"], "k": {"cur": "Euro (EUR)", "lang": "Greek; English widely spoken", "tz": "EET, UTC+2", "fly": "Fly into Santorini (JTR), or take a ferry from Athens", "entry": "Schengen rules apply", "wx": "Warm and dry from May to October, quiet in winter", "pack": "Comfortable shoes for steps, a sun hat, a light jacket for evenings"}, "days": "6 days", "best": "May – Oct", "size": "Up to 8", "d": "Cliff-top stays, volcanic beaches and wine from vineyards grown in black soil, with sunsets you plan your evenings around.", "h": ["Sunset in Oia from a quieter spot", "Boat trip around the volcanic caldera", "Wine tasting at a family vineyard", "Red and black beach swim"], "it": [["Days 1–2", "Fira and Oia: villages and the cliff walk"], ["Days 3–4", "Caldera boat day and the wine tour"], ["Days 5–6", "Beach days, then depart"]]},
+  {"n": "Amalfi Coast, Italy", "tag": "Cliff villages, lemon groves and blue water", "p": 2050, "t": ["beach", "culture"], "i": "photo-1533105079780-92b9be482077", "g": ["photo-1534113414509-0eec2bfb493f", "photo-1516483638261-f4dbaf036963"], "k": {"cur": "Euro (EUR)", "lang": "Italian; English in tourist areas", "tz": "CET, UTC+1", "fly": "Fly into Naples (NAP), then a 90-minute transfer", "entry": "Schengen rules apply", "wx": "Warm and sunny from May to September, quiet in winter", "pack": "Flat sandals for steps, a swimsuit, a light scarf for churches"}, "days": "7 days", "best": "May – Jun, Sep – Oct", "size": "Up to 8", "d": "Stay in Positano and Ravello, take boats between the villages, and walk the Path of the Gods above the sea.", "h": ["Path of the Gods hike", "Private boat to Capri", "Cooking class with local lemons", "Ravello gardens at sunset"], "it": [["Days 1–2", "Positano: beach and old streets"], ["Days 3–4", "Path of the Gods and Ravello"], ["Days 5–7", "Capri by boat, Amalfi town, then depart"]]},
+  {"n": "Krabi & Phi Phi, Thailand", "tag": "Limestone cliffs and clear green water", "p": 1180, "t": ["beach"], "i": "photo-1552465011-b4e21bf6e79a", "g": ["photo-1537996194471-e657df975ab4", "photo-1506929562872-bb421503ef21"], "k": {"cur": "Thai baht (THB); cards in resorts, cash elsewhere", "lang": "Thai; English in tourist areas", "tz": "ICT, UTC+7", "fly": "Fly into Krabi (KBV)", "entry": "Visa-free or e-visa depending on nationality; check yours", "wx": "Dry and sunny from November to April, rainy from May to October", "pack": "Reef-safe sunscreen, a dry bag for boat trips, quick-dry clothes"}, "days": "7 days", "best": "Nov – Apr", "size": "Up to 10", "d": "Long-tail boat trips, island beaches and cliff views, with quiet stays away from the busiest bays.", "h": ["Long-tail boat tour of four islands", "Snorkel at Phi Phi", "Kayak through mangroves", "Sunset at Railay Beach"], "it": [["Days 1–3", "Ao Nang and Railay Beach"], ["Days 4–5", "Island-hopping and Phi Phi snorkelling"], ["Days 6–7", "Quiet beach days, then depart"]]},
+  {"n": "Andaman Islands, India", "tag": "Quiet white beaches and coral reefs", "p": 1260, "t": ["beach"], "i": "photo-1589308078059-be1415eab4c3", "g": ["photo-1519046904884-53103b34b206", "photo-1473116763249-2faaef81ccda"], "k": {"cur": "Indian rupee (INR); few ATMs, so carry cash", "lang": "Hindi, Bengali, English", "tz": "IST, UTC+5:30", "fly": "Fly into Port Blair (IXZ), then ferry to Havelock", "entry": "E-visa for most visitors; some islands need a permit we arrange", "wx": "Best from November to April, heavy rain from June to September", "pack": "Reef-safe sunscreen, a swimsuit, light cotton clothes, a dry bag"}, "days": "7 days", "best": "Nov – Apr", "size": "Up to 8", "d": "Fly to Port Blair and ferry to Havelock and Neil Islands for clear water, easy snorkelling and quiet beaches.", "h": ["Radhanagar Beach at sunset", "Snorkelling or a discover-dive trip", "Kayak through mangroves", "Visit the Cellular Jail in Port Blair"], "it": [["Days 1–2", "Port Blair: Cellular Jail and a ferry to Havelock"], ["Days 3–5", "Havelock: Radhanagar Beach and reef trips"], ["Days 6–7", "Neil Island, then fly home"]]}
+];
+const REGION_OF={"Jaipur & Rajasthan, India": "India", "Agra & the Taj Mahal, India": "India", "Kerala Backwaters, India": "India", "Goa, India": "India", "Varanasi, India": "India", "Ladakh, India": "India", "Spiti & Manali, Himachal, India": "India", "Andaman Islands, India": "India", "Bali, Indonesia": "Asia", "Kyoto, Japan": "Asia", "Maldives": "Asia", "Annapurna, Nepal": "Asia", "Singapore": "Asia", "Angkor Wat & Siem Reap, Cambodia": "Asia", "Krabi & Phi Phi, Thailand": "Asia", "Cinque Terre, Italy": "Europe", "Swiss Alps": "Europe", "Paris, France": "Europe", "Dolomites, Italy": "Europe", "Norwegian Fjords, Norway": "Europe", "Istanbul, Turkey": "Europe", "Barcelona, Spain": "Europe", "Santorini, Greece": "Europe", "Amalfi Coast, Italy": "Europe", "Pacific Coast Road Trip": "North America", "Grand Canyon & Sedona, Arizona": "North America", "Antelope Canyon & Monument Valley, Arizona": "North America", "Banff & Canadian Rockies, Canada": "North America", "New York City, USA": "North America", "Marrakech, Morocco": "Middle East & Africa", "Petra & Wadi Rum, Jordan": "Middle East & Africa", "Cairo & the Nile, Egypt": "Middle East & Africa"};
+const regionOf=t=>REGION_OF[t.n]||"";
+const grid=document.getElementById('grid'),empty=document.getElementById('empty'),q=document.getElementById('q');
+let filter='all',region='all';
+const heart='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.8 8.3 2.7 4.5 6.4 4.5c2 0 3.7 1.1 5.6 3.2 1.9-2.100 3.600-3.200 5.600-3.200 3.700 0 5.600 3.800 4 7.300C19.500 16.400 12 21 12 21z"/></svg>';
+function render(){
+  const term=q.value.trim().toLowerCase();
+  const list=trips.filter(t=>(filter==='all'||t.t.includes(filter))&&(region==='all'||regionOf(t)===region)&&(!term||(t.n+' '+t.tag+' '+t.d+' '+t.t.join(' ')+' '+regionOf(t)).toLowerCase().includes(term)));
+  grid.innerHTML=list.map(t=>`
+    <article class="card" tabindex="0" role="button" data-i="${trips.indexOf(t)}" aria-label="View ${t.n}">
+      <img src="${IMG(t.i)}" alt="${t.n}" loading="lazy" onerror="this.style.display='none'">
+      <span class="more">View trip</span><button class="save" aria-pressed="false" aria-label="Save ${t.n}">${heart}</button>
+      <div class="info"><div><h3>${t.n}</h3><p>${t.tag}</p></div><div class="price">from<b>$${t.p.toLocaleString()}</b>per person</div></div>
+    </article>`).join('');
+  empty.style.display=list.length?'none':'block';
+  showNote(list.length,term);
+  try{paintRatings()}catch(e){}
+}
+function showNote(n,term){
+  const T={beach:'Beach',mountain:'Mountain',city:'City',culture:'Culture',desert:'Desert'};
+  const box=document.getElementById('resNote');if(!box)return;
+  const bits=[];if(filter!=='all')bits.push(T[filter]||filter);if(region!=='all')bits.push(region);if(term)bits.push('matching \u201c'+term+'\u201d');
+  box.textContent='';
+  const span=document.createElement('span');span.textContent='Showing '+n+' trip'+(n===1?'':'s')+(bits.length?' · '+bits.join(' · '):'');box.appendChild(span);
+  if(bits.length){const b=document.createElement('button');b.type='button';b.textContent='Clear filters';b.onclick=clearFilters;box.appendChild(b)}
+}
+function clickChip(rowId,attr,val){const c=[...document.querySelectorAll('#'+rowId+' .chip')].find(x=>x.dataset[attr]===val);if(c)c.click()}
+function clearFilters(){q.value='';clickChip('chips','f','all');clickChip('regions','f','all')}
+document.getElementById('chips').addEventListener('click',e=>{
+  const b=e.target.closest('.chip'); if(!b) return;
+  filter=b.dataset.f;
+  document.querySelectorAll('#chips .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));
+  render();
+});
+document.getElementById('regions').addEventListener('click',e=>{
+  const b=e.target.closest('.chip'); if(!b) return;
+  region=b.dataset.f;
+  document.querySelectorAll('#regions .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));
+  render();
+});
+grid.addEventListener('click',e=>{
+  const s=e.target.closest('.save');
+  if(s){s.setAttribute('aria-pressed',s.getAttribute('aria-pressed')!=='true');return}
+  const c=e.target.closest('.card'); if(c) openTrip(+c.dataset.i);
+});
+grid.addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('card')){e.preventDefault();openTrip(+e.target.dataset.i)}
+});
+q.addEventListener('input',render);
+document.getElementById('searchForm').addEventListener('submit',e=>{
+  e.preventDefault(); render();
+  document.getElementById('destinations').scrollIntoView({behavior:'smooth'});
+});
+render();
+
+
+/* detail modal */
+const dlg=document.getElementById('modal'),$=id=>document.getElementById(id);
+const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+$('bMonth').innerHTML=months.map(m=>`<option>${m}</option>`).join('');
+let cur_i=0,guests=2,opener=null;
+const gMap=['1 traveller','2 travellers','3–5 travellers','6+ travellers'],gNum=[1,2,4,6];
+function total(){const t=trips[cur_i];$('bGuests').textContent=guests;$('bTotal').textContent='$'+(t.p*guests).toLocaleString()}
+function openTrip(i){
+  cur_i=(i+trips.length)%trips.length;
+  const t=trips[cur_i];
+  if(!dlg.open){opener=document.activeElement;
+    const g=gNum[document.getElementById('guests').selectedIndex];guests=g||2;
+    const mi=document.getElementById('month').selectedIndex;
+    $('bMonth').selectedIndex=mi>0?mi-1:new Date().getMonth();}
+  const photos=[t.i,...(t.g||[])];
+  const show=k=>{$('mHero').style.backgroundImage=`url(${IMG(photos[k]).replace('w=1000','w=1600')})`;
+    [...$('mGal').children].forEach((b,j)=>b.setAttribute('aria-current',j===k))};
+  $('mGal').innerHTML=photos.map((id,k)=>`<button type="button" aria-label="Show photo ${k+1} of ${t.n}"><img src="${IMG(id).replace('w=1000','w=500')}" alt="" loading="lazy" onerror="this.closest('button').style.display='none'"></button>`).join('');
+  [...$('mGal').children].forEach((b,k)=>b.onclick=()=>show(k));
+  show(0);
+  $('mTitle').textContent=t.n;$('mTag').textContent=t.tag;
+  $('mFacts').innerHTML=[['Length',t.days],['Best time',t.best],['Group size',t.size]].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
+  $('mDesc').textContent=t.d;
+  $('mHl').innerHTML=t.h.map(x=>`<li>${x}</li>`).join('');
+  const kd=t.k||{};
+  $('mKd').innerHTML=[['Currency',kd.cur],['Languages',kd.lang],['Time zone',kd.tz],['Getting there',kd.fly],['Entry rules',kd.entry],['Weather',kd.wx],['What to pack',kd.pack],['Included','Stays, local transfers, listed activities, local guides and 24/7 support. Flights are not included.']].filter(x=>x[1]).map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  $('mDays').innerHTML=t.it.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+  $('bPrice').textContent='$'+t.p.toLocaleString();
+  total();
+  $('mScroll').scrollTop=0;
+  if(!dlg.open){dlg.showModal();document.body.classList.add('lock')}
+  drawReviews();syncHash();
+}
+$('mClose').onclick=()=>dlg.close();
+$('mPrev').onclick=()=>openTrip(cur_i-1);
+$('mNext').onclick=()=>openTrip(cur_i+1);
+$('bMinus').onclick=()=>{guests=Math.max(1,guests-1);total()};
+$('bPlus').onclick=()=>{guests=Math.min(12,guests+1);total()};
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',()=>{document.body.classList.remove('lock');if(opener)opener.focus()});
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight')openTrip(cur_i+1);if(e.key==='ArrowLeft')openTrip(cur_i-1)});
+$('bookForm').addEventListener('submit',e=>{e.preventDefault();requireLogin(openCheckout)});
+
+
+/* designers */
+const designers=[
+ {n:"Anika Rao",base:"Jaipur, India",r:["India"],pl:["Rajasthan","Agra","Varanasi"],st:["Culture","Heritage stays"],l:["English","Hindi"],y:12,b:"Grew up in Jaipur and plans palace stays, desert camps and early-morning monument visits."},
+ {n:"Dev Menon",base:"Kochi, India",r:["India"],pl:["Kerala","Goa","Ladakh"],st:["Slow travel","Beaches"],l:["English","Malayalam","Hindi"],y:9,b:"Specialises in Kerala houseboats, spice hills and quiet beaches on the south-west coast."},
+ {n:"Sam Whitfield",base:"Flagstaff, USA",r:["USA"],pl:["Arizona","Utah","Grand Canyon"],st:["Hiking","Road trips"],l:["English"],y:14,b:"Plans canyon hikes and desert road trips, with Navajo-led tours for slot canyons and Monument Valley."},
+ {n:"Lucia Ferrante",base:"Genoa, Italy",r:["Europe"],pl:["Cinque Terre","Dolomites","Swiss Alps"],st:["Walking","Food and wine"],l:["English","Italian","German"],y:11,b:"Designs walking trips across the Italian coast and the Alps, with stays chosen for their food."},
+ {n:"Hana Mori",base:"Kyoto, Japan",r:["Asia"],pl:["Kyoto","Nara","Osaka"],st:["Culture","Tea and crafts"],l:["English","Japanese"],y:10,b:"Arranges quiet temple visits, tea ceremonies and ryokan stays away from the busiest hours."},
+ {n:"Made Wirawan",base:"Ubud, Indonesia",r:["Asia","Islands"],pl:["Bali","Lombok"],st:["Wellness","Beaches"],l:["English","Indonesian"],y:8,b:"Local to Ubud and plans trips that mix village life, cooking classes and unhurried beach days."},
+ {n:"Claire Dubois",base:"Paris, France",r:["Europe"],pl:["Paris","Loire Valley"],st:["City breaks","Art"],l:["English","French"],y:13,b:"Builds slower Paris trips with early museum entry, food walks and evenings by the river."},
+ {n:"Ibrahim Naseem",base:"Malé, Maldives",r:["Islands"],pl:["Maldives","Sri Lanka"],st:["Honeymoons","Snorkelling"],l:["English","Dhivehi"],y:7,b:"Plans small-island stays, reef snorkelling and private sandbank dinners."}
+];
+const cols=['#12394a','#3e8e8a','#8a6d2f','#5a4a6b','#2f6b57','#7a4b3a'];
+const dzQ=$('dzQ'),dzR=$('dzR'),dzGrid=$('dzGrid');
+function renderDz(){
+  const q=dzQ.value.trim().toLowerCase(),r=dzR.value;
+  const list=designers.map((d,i)=>({d,i})).filter(({d})=>(!r||d.r.includes(r))&&(!q||[d.n,d.base,d.b,...d.pl,...d.st,...d.l,...d.r].join(' ').toLowerCase().includes(q)));
+  dzGrid.innerHTML=list.map(({d,i})=>`
+   <article class="dz-card">
+     <div class="dz-top"><div class="av" style="background:${cols[i%cols.length]}" aria-hidden="true">${d.n.split(' ').map(w=>w[0]).join('')}</div>
+       <div><h3>${d.n}</h3><div class="loc">${d.base}</div></div></div>
+     <p>${d.b}</p>
+     <div class="tags">${d.pl.map(x=>`<span>${x}</span>`).join('')}</div>
+     <div class="dz-meta">${d.y} years designing trips · ${d.l.join(', ')}</div>
+     <button data-i="${i}">Message ${d.n.split(' ')[0]}</button>
+   </article>`).join('');
+  $('dzEmpty').style.display=list.length?'none':'block';
+}
+dzQ.addEventListener('input',renderDz);dzR.addEventListener('change',renderDz);
+const dzDlg=$('dzDlg');let dzOpener=null,dzCur=0;
+dzGrid.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-i]');if(!b)return;
+  dzCur=+b.dataset.i;dzOpener=b;
+  $('dzWho').textContent='To '+designers[dzCur].n+' · '+designers[dzCur].base;
+  $('dzOk').textContent='';$('dzForm').reset();dzDlg.showModal();$('dzName').focus();
+});
+$('dzCancel').onclick=()=>dzDlg.close();
+dzDlg.addEventListener('click',e=>{if(e.target===dzDlg)dzDlg.close()});
+dzDlg.addEventListener('close',()=>{if(dzOpener)dzOpener.focus()});
+$('dzForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  $('dzOk').textContent='Message sent to '+designers[dzCur].n.split(' ')[0]+'. Expect a reply by email within a day.';
+  setTimeout(()=>dzDlg.close(),1800);
+});
+renderDz();
+
+
+/* storage (falls back to memory if the browser blocks it) */
+const store={mem:{},get(k){try{return localStorage.getItem(k)}catch(e){return this.mem[k]??null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){this.mem[k]=v}}};
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const readJ=(k,d)=>{try{return JSON.parse(store.get(k))??d}catch(e){return d}};
+const money=n=>'$'+Math.round(n).toLocaleString();
+async function hashPw(salt,pw){
+  const data=new TextEncoder().encode(salt+':'+pw);
+  if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',data);return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+  let h=5381;for(const c of salt+pw)h=((h<<5)+h+c.charCodeAt(0))|0;return 'x'+h;
+}
+const rnd=(n,chars)=>Array.from({length:n},()=>chars[Math.floor(Math.random()*chars.length)]).join('');
+const me=()=>{const e=store.get('wl_session');return e?readJ('wl_users',{})[e]&&{email:e,...readJ('wl_users',{})[e]}:null};
+const bookings=()=>{const m=me();return m?readJ('wl_bookings',[]).filter(b=>b.user===m.email):[]};
+
+/* nav auth area */
+function renderAuth(){
+  const m=me(),a=$('authArea');
+  a.innerHTML=m
+    ?`<button class="abtn" data-a="trips">My trips (${bookings().filter(b=>b.status!=='Cancelled').length})</button><button class="abtn solid" data-a="out" title="${esc(m.name)}">Log out</button>`
+    :`<button class="abtn solid" id="lgBtn" data-a="in">Sign in</button>`;
+}
+$('authArea').addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const a=b.dataset.a;
+  if(a==='in'||a==='up')openAuth(a);
+  if(a==='trips')openTrips();
+  if(a==='out'){store.set('wl_session','');if(SB.c)SB.c.auth.signOut();renderAuth()}
+});
+
+/* login / sign up dialog: phone number or Google account */
+const GOOGLE_CLIENT_ID='890766984566-k9l59scilhrd5ltagpg00jnc8rmke2k0.apps.googleusercontent.com';
+
+/* ---- Real backend (Supabase). Leave both empty to keep the browser-only demo mode. ---- */
+const SUPABASE_URL='https://bbjqnhgjvuqgtnejgmzx.supabase.co',SUPABASE_ANON_KEY='sb_publishable_2zs1XuXLOz4kISO42eAz1w_4zC579Iz';   // fill in after running supabase-setup.sql; use the public anon key only
+const SB={on:!!(SUPABASE_URL&&SUPABASE_ANON_KEY)&&location.protocol!=='file:',c:null,p:null,
+  get(){
+    if(!SB.on)return Promise.resolve(null);
+    if(!SB.p)SB.p=new Promise((ok,no)=>{
+      const s=document.createElement('script');
+      s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js';
+      s.onload=()=>{SB.c=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);ok(SB.c)};
+      s.onerror=()=>{SB.p=null;no(new Error('offline'))};document.head.appendChild(s);
+    });
+    return SB.p;
+  }};
+async function sbUid(){const c=await SB.get();const {data}=await c.auth.getUser();return data&&data.user?data.user.id:null}
+async function sbBooking(b,mail){
+  try{
+    const c=await SB.get();
+    const {error}=await c.from('bookings').insert({ref:b.ref,trip:b.trip,start_date:b.date,guests:b.guests,total:b.total,paid:b.paid,status:b.status,lead_name:b.lead,phone:b.phone,email:mail||null,requests:b.req||null});
+    return error?'We could not save your booking: '+error.message:'';
+  }catch(e){return 'We could not reach the booking server. Check your connection and try again.'}
+}
+async function sbCancel(ref){try{const c=await SB.get();const {error}=await c.from('bookings').update({status:'Cancelled'}).eq('ref',ref);return error?error.message:''}catch(e){return 'offline'}}
+async function syncBookings(){
+  if(!SB.on)return;
+  try{
+    const c=await SB.get(),uid=await sbUid(),u=me();if(!uid||!u)return;
+    const {data,error}=await c.from('bookings').select('*').eq('user_id',uid).order('created_at');if(error)return;
+    const all=readJ('wl_bookings',[]).filter(b=>b.user!==u.email);
+    data.forEach(r=>all.push({ref:r.ref,user:u.email,trip:r.trip,date:r.start_date,guests:r.guests,total:+r.total,paid:+r.paid,status:r.status,lead:r.lead_name,phone:r.phone,req:r.requests||'',created:r.created_at}));
+    store.set('wl_bookings',JSON.stringify(all));renderAuth();if(myDlg.open)drawTrips();
+  }catch(e){}
+}
+async function syncReviews(){
+  if(!SB.on)return;
+  try{
+    const c=await SB.get();
+    const {data,error}=await c.from('reviews').select('*').order('created_at');if(error)return;
+    const map={};data.forEach(r=>{(map[r.trip]=map[r.trip]||[]).push({user:r.user_id,name:r.name,stars:r.stars,text:r.body,at:r.created_at})});
+    store.set('wl_reviews',JSON.stringify(map));paintRatings();if(dlg.open)drawReviews();
+  }catch(e){}
+}
+async function sbReview(trip,name,stars,body){
+  try{
+    const c=await SB.get(),uid=await sbUid();if(!uid)return 'Please sign in again.';
+    const {error}=await c.from('reviews').upsert({user_id:uid,trip,name,stars,body},{onConflict:'user_id,trip'});
+    return error?error.message:'';
+  }catch(e){return 'We could not reach the server.'}
+}
+const COUNTRIES=[["India","IN","91"],["United States","US","1"],["Canada","CA","1"],["United Kingdom","GB","44"],["Australia","AU","61"],["New Zealand","NZ","64"],["Ireland","IE","353"],["Singapore","SG","65"],["Malaysia","MY","60"],["Indonesia","ID","62"],["Philippines","PH","63"],["Thailand","TH","66"],["Vietnam","VN","84"],["Japan","JP","81"],["South Korea","KR","82"],["China","CN","86"],["Hong Kong","HK","852"],["Taiwan","TW","886"],["Pakistan","PK","92"],["Bangladesh","BD","880"],["Sri Lanka","LK","94"],["Nepal","NP","977"],["Maldives","MV","960"],["United Arab Emirates","AE","971"],["Saudi Arabia","SA","966"],["Qatar","QA","974"],["Kuwait","KW","965"],["Oman","OM","968"],["Bahrain","BH","973"],["Israel","IL","972"],["Turkey","TR","90"],["Egypt","EG","20"],["South Africa","ZA","27"],["Nigeria","NG","234"],["Kenya","KE","254"],["Germany","DE","49"],["France","FR","33"],["Italy","IT","39"],["Spain","ES","34"],["Portugal","PT","351"],["Netherlands","NL","31"],["Belgium","BE","32"],["Switzerland","CH","41"],["Austria","AT","43"],["Sweden","SE","46"],["Norway","NO","47"],["Denmark","DK","45"],["Finland","FI","358"],["Poland","PL","48"],["Greece","GR","30"],["Russia","RU","7"],["Ukraine","UA","380"],["Brazil","BR","55"],["Mexico","MX","52"],["Argentina","AR","54"],["Chile","CL","56"],["Colombia","CO","57"]];
+(function(){
+  const sel=$('coCC');
+  sel.innerHTML=COUNTRIES.map(c=>`<option value="${c[2]}" data-iso="${c[1]}">${c[0]} (+${c[2]})</option>`).join('')+'<option value="">Other: type + and the full number</option>';
+  const region=((navigator.language||'').split('-')[1]||'').toUpperCase();
+  const hit=COUNTRIES.find(c=>c[1]===region);
+  if(hit)sel.value=hit[2];
+})();
+function fullPhone(){
+  const raw=$('coPhone').value.trim(),cc=$('coCC').value;let d=raw.replace(/\D/g,'');
+  if(raw.startsWith('+')||!cc)return d;
+  if(cc!=='39')d=d.replace(/^0+/,'');
+  return cc+d;
+}
+const authDlg=$('authDlg');let afterAuth=null,gReady=false,gLoading=false;
+function showG(demo){
+  $('gForm').hidden=!demo;$('gBtn').hidden=demo||gReady;
+  $('gHost').hidden=demo||!gReady;$('gHost').style.display=$('gHost').hidden?'none':'flex';$('aErr').textContent='';
+}
+function openAuth(m,msg){
+  ['gName','gMail'].forEach(id=>$(id).value='');
+  $('aSub').textContent=msg||'New here or coming back, continue with your Google account to save your trips and book.';
+  showG(false);authDlg.showModal();setupGoogle();
+}
+document.querySelectorAll('.aBack').forEach(b=>b.onclick=()=>showG(false));
+$('aCancel').onclick=()=>{afterAuth=null;authDlg.close()};
+authDlg.addEventListener('click',e=>{if(e.target===authDlg){afterAuth=null;authDlg.close()}});
+function finishAuth(id){
+  store.set('wl_session',id);renderAuth();authDlg.close();if(SB.on)syncBookings();
+  const f=afterAuth;afterAuth=null;if(f)f();
+}
+function saveGoogle(name,email){
+  const users=readJ('wl_users',{});
+  users[email]=Object.assign({via:'google'},users[email],{name:name||email,mail:email});
+  store.set('wl_users',JSON.stringify(users));finishAuth(email);
+}
+function gFail(msg){$('aErr').textContent=msg}
+async function gCallback(r){
+  try{
+    const b=r.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');
+    const j=JSON.parse(decodeURIComponent(escape(atob(b))));
+    if(SB.on){
+      const c=await SB.get();
+      const {error}=await c.auth.signInWithIdToken({provider:'google',token:r.credential});
+      if(error){gFail('Sign-in failed: '+error.message);return}
+    }
+    saveGoogle(j.name,String(j.email).toLowerCase());
+  }catch(x){gFail('Google sign-in failed. Try again.')}
+}
+function setupGoogle(){
+  if(gReady||gLoading||!GOOGLE_CLIENT_ID||location.protocol==='file:')return;
+  gLoading=true;
+  const go=()=>{
+    try{
+      google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:gCallback,ux_mode:'popup'});
+      google.accounts.id.renderButton($('gHost'),{theme:'outline',size:'large',text:'continue_with',shape:'pill',width:300});
+      gReady=true;showG(false);
+    }catch(x){gFail('Google sign-in could not start. Check the client ID.')}
+    gLoading=false;
+  };
+  if(window.google&&google.accounts&&google.accounts.id)return go();
+  const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;
+  sc.onload=go;sc.onerror=()=>{gLoading=false;gFail('Could not reach Google. Check your internet connection.')};
+  document.head.appendChild(sc);
+}
+$('gBtn').onclick=()=>{
+  if(!GOOGLE_CLIENT_ID){showG(true);$('gName').focus();return}
+  if(location.protocol==='file:')return gFail('Google sign-in does not work when the page is opened as a file. Run "python3 -m http.server 8000" in the folder and open http://localhost:8000/wanderly.html');
+  if(gLoading)return gFail('Google is still loading. Try again in a moment.');
+  setupGoogle();gFail('Loading Google sign-in… click the Google button when it appears.');
+};
+$('gForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(SB.on){$('aErr').textContent='Real Google sign-in is required when the backend is on.';return}
+  const name=$('gName').value.trim(),mail=$('gMail').value.trim().toLowerCase();
+  if(name.length<2){$('aErr').textContent='Enter your name.';return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){$('aErr').textContent='Enter a valid email address.';return}
+  saveGoogle(name,mail);
+});
+function requireLogin(fn){if(me())fn();else{afterAuth=fn;openAuth('in','Sign in with Google to book this trip.')}}
+
+/* checkout */
+const coDlg=$('coDlg');let co={};
+const fmtD=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function startDate(mi){
+  const now=new Date(),min=new Date(Date.now()+14*864e5);let d=new Date(now.getFullYear(),mi,1);
+  if(d<min){d=(d.getMonth()===min.getMonth()&&d.getFullYear()===min.getFullYear())?min:new Date(now.getFullYear()+1,mi,1)}
+  return d;
+}
+function coStep(n){
+  ['co1','co2','co3'].forEach((id,k)=>$(id).hidden=k!==n);
+  [...$('coSteps').children].forEach((li,k)=>li.classList.toggle('on',k<=n));
+  coDlg.scrollTop=0;
+}
+function coMoney(){
+  const base=trips[co.i].p*co.g,fee=Math.round(base*.03),total=base+fee,pay=document.querySelector('input[name=pay]:checked').value;
+  const due=pay==='dep'?Math.round(total*.2):pay==='full'?total:0;
+  return {base,fee,total,pay,due};
+}
+function drawPrice(){
+  const m=coMoney();
+  $('coPrice').innerHTML=`<div class="pl"><span>${esc(trips[co.i].n)} × ${co.g}</span><span>${money(m.base)}</span></div><div class="pl"><span>Booking fee (3%)</span><span>${money(m.fee)}</span></div><div class="pl t"><span>Trip total</span><span>${money(m.total)}</span></div><div class="pl t"><span>Due today</span><span>${money(m.due)}</span></div>`;
+}
+function openCheckout(){
+  const m=me(),t=trips[cur_i];
+  co={i:cur_i,g:guests};
+  $('coTrip').textContent=t.n;
+  $('coSub').textContent=`${t.days} · from ${money(t.p)} per person`;
+  const d=startDate($('bMonth').selectedIndex);
+  $('coDate').min=fmtD(new Date(Date.now()+14*864e5));$('coDate').value=fmtD(d);
+  $('coG').value=guests;$('coName').value=m.name;$('coMail').value=m.mail||'';$('coPhone').value=m.phone||'';if(m.phone)$('coCC').value='';$('coReq').value='';
+  $('co1Err').textContent='';$('co2Err').textContent='';$('coTerms').checked=false;
+  document.querySelector('input[name=pay][value=dep]').checked=true;
+  coStep(0);coDlg.showModal();
+}
+$('co1').addEventListener('submit',e=>{
+  e.preventDefault();
+  const err=$('co1Err'),g=parseInt($('coG').value,10),date=$('coDate').value,mail=$('coMail').value.trim();
+  if(!date||date<$('coDate').min){err.textContent='Pick a start date at least 14 days from today.';return}
+  if(!(g>=1&&g<=12)){err.textContent='Travellers must be between 1 and 12.';return}
+  if($('coName').value.trim().length<2){err.textContent='Enter the lead traveller\u2019s name.';return}
+  if(mail&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){err.textContent='Enter a valid email address.';return}
+  const pd=fullPhone();if(pd.length<8||pd.length>15){err.textContent='Enter the trip planner\'s phone number with the right country. If the country is not listed, choose Other and type + then the full number.';return}
+  Object.assign(co,{g,date,name:$('coName').value.trim(),mail,phone:'+'+pd,req:$('coReq').value.trim()});
+  err.textContent='';drawPrice();coStep(1);
+});
+$('co2').addEventListener('change',drawPrice);
+$('coBack').onclick=()=>coStep(0);
+$('co2').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!$('coTerms').checked){$('co2Err').textContent='Please accept the booking terms to continue.';return}
+  const m=coMoney(),u=me(),all=readJ('wl_bookings',[]);
+  const b={ref:'WL-'+rnd(6,'ABCDEFGHJKMNPQRSTUVWXYZ23456789'),user:u.email,trip:trips[co.i].n,date:co.date,guests:co.g,total:m.total,paid:m.due,
+    status:m.pay==='hold'?'Held for 48 hours':'Confirmed',lead:co.name,phone:co.phone,req:co.req,created:new Date().toISOString()};
+  if(SB.on){
+    const sbtn=e.submitter;if(sbtn)sbtn.disabled=true;
+    const em=await sbBooking(b,co.mail);
+    if(sbtn)sbtn.disabled=false;
+    if(em){$('co2Err').textContent=em;return}
+  }
+  all.push(b);store.set('wl_bookings',JSON.stringify(all));renderAuth();
+  $('coRef').textContent=b.ref;
+  $('coDone').innerHTML=`<b>${esc(b.trip)}</b>${esc(co.date)} · ${b.guests} traveller${b.guests>1?'s':''}<div class="pl t"><span>Trip total</span><span>${money(b.total)}</span></div><div class="pl"><span>Paid today</span><span>${money(b.paid)}</span></div><p class="m-note">${b.status==='Confirmed'?'A confirmation will be sent to '+esc(co.mail||co.phone)+'.':'We will contact '+esc(co.mail||co.phone)+' before the hold ends.'}</p>`;
+  coStep(2);
+});
+document.querySelectorAll('.coX').forEach(b=>b.onclick=()=>coDlg.close());
+coDlg.addEventListener('click',e=>{if(e.target===coDlg)coDlg.close()});
+$('coMy').onclick=()=>{coDlg.close();openTrips()};
+
+/* my trips */
+const myDlg=$('myDlg');
+function drawTrips(){
+  const l=bookings().slice().reverse();
+  $('myList').innerHTML=l.length?l.map(b=>`<div class="bk"><div><h4>${esc(b.trip)}</h4><p>${esc(b.date)} · ${b.guests} traveller${b.guests>1?'s':''} · ${money(b.total)} total</p><p>Ref ${esc(b.ref)}</p><span class="st ${b.status==='Cancelled'?'x':''}">${esc(b.status)}</span></div>${b.status==='Cancelled'?'':`<button data-r="${esc(b.ref)}">Cancel booking</button>`}</div>`).join(''):'<p style="margin-top:12px;color:var(--muted)">You have no trips yet. Open a destination and choose Book this trip.</p>';
+}
+function openTrips(){drawTrips();myDlg.showModal()}
+$('myList').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-r]');if(!b)return;
+  if(!confirm('Cancel this booking?'))return;
+  const all=readJ('wl_bookings',[]);const x=all.find(y=>y.ref===b.dataset.r&&y.user===me().email);
+  if(x){x.status='Cancelled';store.set('wl_bookings',JSON.stringify(all))}
+  if(SB.on)sbCancel(b.dataset.r).then(er=>{if(er){toast('Could not cancel on the server: '+er);syncBookings()}});
+  drawTrips();renderAuth();
+});
+$('myClose').onclick=()=>myDlg.close();
+myDlg.addEventListener('click',e=>{if(e.target===myDlg)myDlg.close()});
+renderAuth();
+
+
+
+/* trip planner */
+const MON=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+function monthsOf(str){
+  const set=new Set();
+  String(str).split(',').forEach(part=>{
+    const m=part.toLowerCase().match(/[a-z]{3}/g);if(!m)return;
+    const a=MON.indexOf(m[0]),b=m.length>1?MON.indexOf(m[1]):a;if(a<0||b<0)return;
+    let i=a;for(let k=0;k<12;k++){set.add(i);if(i===b)break;i=(i+1)%12}
+  });
+  return set;
+}
+$('plMonth').innerHTML='<option value="-1">Any month</option>'+months.map((m,i)=>`<option value="${i}">${m}</option>`).join('');
+const plSel=new Set();
+$('plInt').addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b)return;
+  const f=b.dataset.f,on=!plSel.has(f);on?plSel.add(f):plSel.delete(f);b.setAttribute('aria-pressed',on);
+});
+function scoreTrip(t,o){
+  let s=0;const why=[],bad=[];
+  if(t.p<=o.budget){s+=3;why.push('Fits your budget')}
+  else if(t.p<=o.budget*1.2){s+=1;bad.push('A little over budget')}
+  else{s-=3;bad.push('Over budget')}
+  const d=parseInt(t.days,10)||7,diff=Math.abs(o.days-d);
+  if(diff<=1){s+=3;why.push('Right length')}else if(diff<=2){s+=2;why.push('Close to your '+o.days+' days')}else if(diff<=4)s+=1;else bad.push('Needs '+d+' days');
+  if(o.month>=0){
+    if(monthsOf(t.best).has(o.month)){s+=3;why.push('Good time in '+months[o.month])}
+    else{s-=1;bad.push('Off-season in '+months[o.month])}
+  }
+  o.ints.forEach(f=>{if(t.t.includes(f)){s+=2;why.push('Matches '+({mountain:'mountains',city:'cities'}[f]||f))}});
+  const max=3+3+(o.month>=0?3:0)+2*o.ints.length;
+  return {t,s,why,bad,pct:Math.max(1,Math.min(99,Math.round(s/max*100)))};
+}
+$('plForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const o={budget:+$('plBudget').value||0,days:+$('plDays').value||7,month:+$('plMonth').value,guests:Math.max(1,+$('plG').value||1),ints:[...plSel]};
+  const out=$('plRes'),note=$('plNote');
+  if(o.budget<300){out.innerHTML='';note.hidden=false;note.textContent='Enter a budget of at least $300 per person.';return}
+  const ranked=trips.map(t=>scoreTrip(t,o)).filter(r=>r.s>0).sort((a,b)=>b.s-a.s).slice(0,3);
+  if(!ranked.length){out.innerHTML='';note.hidden=false;note.textContent='No trip fits all of that. Try a higher budget, a different month, or fewer interests.';return}
+  note.hidden=true;
+  out.innerHTML=ranked.map(r=>{
+    const t=r.t,d=parseInt(t.days,10)||7,i=trips.indexOf(t);
+    const adj=o.days===d?'':`<div class="note">Your ${o.days} days vs the ${d}-day plan: ${o.days>d?'add free days to the last stage':'shorten the last stage or skip an optional visit'}.</div>`;
+    return `<article class="pcard">
+      <div class="ph" style="background-image:url(${IMG(t.i).replace('w=1000','w=700')})"><span class="pct">${r.pct}% match</span></div>
+      <div class="pb"><h3>${esc(t.n)}</h3>
+        <div class="pp">${esc(t.days)} · about ${money(t.p*o.guests)} for ${o.guests} traveller${o.guests>1?'s':''}</div>
+        <div class="reasons">${r.why.map(x=>`<span>${esc(x)}</span>`).join('')}${r.bad.map(x=>`<span class="bad">${esc(x)}</span>`).join('')}</div>
+        <div class="dr">${t.it.map(([a,b])=>`<div><b>${esc(a)}</b> ${esc(b)}</div>`).join('')}</div>${adj}
+        <button type="button" data-i="${i}">View trip and book</button></div></article>`;
+  }).join('');
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+$('plRes').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)openTrip(+b.dataset.i)});
+
+/* reviews */
+const slug=n=>n.toLowerCase().replace(/&/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const getRev=name=>(readJ('wl_reviews',{})[name]||[]);
+let rvStar=0;
+$('rvStars').innerHTML=[1,2,3,4,5].map(v=>`<button type="button" data-v="${v}" aria-label="${v} star${v>1?'s':''}">★</button>`).join('');
+function paintStars(){[...$('rvStars').children].forEach((b,i)=>b.classList.toggle('on',i<rvStar))}
+$('rvStars').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rvStar=+b.dataset.v;paintStars()});
+function stars(n){return '★'.repeat(n)+'☆'.repeat(5-n)}
+function drawReviews(){
+  const t=trips[cur_i],list=getRev(t.n);
+  rvStar=0;paintStars();$('rvText').value='';$('rvErr').textContent='';
+  if(!list.length){$('rvSum').textContent='No reviews yet. Be the first to share how it went.';$('rvList').innerHTML='';return}
+  const avg=list.reduce((a,r)=>a+r.stars,0)/list.length;
+  $('rvSum').innerHTML=`<b>★ ${avg.toFixed(1)}</b> · ${list.length} review${list.length>1?'s':''}`;
+  $('rvList').innerHTML=list.slice().reverse().map(r=>`<div class="rv-item"><span class="st" aria-label="${r.stars} out of 5">${stars(r.stars)}</span><b>${esc(r.name)}</b><time>${esc(new Date(r.at).toLocaleDateString(undefined,{year:'numeric',month:'short'}))}</time><p>${esc(r.text)}</p></div>`).join('');
+}
+$('rvForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const text=$('rvText').value.trim(),err=$('rvErr');
+  if(!rvStar){err.textContent='Choose a star rating.';return}
+  if(text.length<10){err.textContent='Write at least a short sentence (10 characters).';return}
+  const stay={star:rvStar,text},tripIdx=cur_i;
+  requireLogin(()=>{
+    const u=me(),all=readJ('wl_reviews',{}),t=trips[tripIdx],list=all[t.n]||[];
+    const parts=(u.name||'Traveller').split(' ');
+    const name=parts[0]+(parts[1]?' '+parts[1][0]+'.':'');
+    if(SB.on){
+      sbReview(t.n,name,stay.star,stay.text).then(er=>{
+        if(er){toast('Could not post review: '+er);return}
+        return syncReviews().then(()=>{drawReviews();toast('Thanks for your review')});
+      });
+      return;
+    }
+    const entry={user:u.email,name,stars:stay.star,text:stay.text,at:new Date().toISOString()};
+    const k=list.findIndex(r=>r.user===u.email);k>=0?list[k]=entry:list.push(entry);
+    all[t.n]=list;store.set('wl_reviews',JSON.stringify(all));
+    drawReviews();paintRatings();toast('Thanks for your review');
+  });
+});
+function paintRatings(){
+  document.querySelectorAll('#grid .card').forEach(c=>{
+    const t=trips[+c.dataset.i],list=t?getRev(t.n):[],old=c.querySelector('.rate');
+    if(old)old.remove();
+    if(!list.length)return;
+    const avg=list.reduce((a,r)=>a+r.stars,0)/list.length;
+    const sp=document.createElement('span');sp.className='rate';sp.textContent=`★ ${avg.toFixed(1)} (${list.length})`;
+    const p=c.querySelector('.info p');if(p)p.after(sp);
+  });
+}
+paintRatings();
+
+/* shareable links for every destination */
+const baseTitle=document.title;
+let toastT;
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2200)}
+function syncHash(){const sl=slug(trips[cur_i].n);if(location.hash!=='#'+sl)history.replaceState(null,'','#'+sl);document.title=trips[cur_i].n+' – Wanderly'}
+dlg.addEventListener('close',()=>{
+  if(trips.some(t=>'#'+slug(t.n)===location.hash))history.replaceState(null,'',location.pathname+location.search);
+  document.title=baseTitle;
+});
+function routeHash(){
+  const i=trips.findIndex(t=>slug(t.n)===location.hash.slice(1));
+  if(i>=0&&(!dlg.open||cur_i!==i))openTrip(i);
+}
+window.addEventListener('hashchange',routeHash);
+$('mShare').onclick=()=>{
+  const url=location.href;
+  (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>toast('Link copied'),()=>{prompt('Copy this link',url)});
+};
+if(SB.on){
+  SB.get().then(async c=>{
+    const {data}=await c.auth.getSession();
+    if(!data.session&&me()){store.set('wl_session','');renderAuth()}else syncBookings();
+    syncReviews();
+  }).catch(()=>{});
+}
+routeHash();
+
+
+/* category tiles: click = filter the destinations below and scroll there (stays inside the site) */
+const TYPE_TILES=[
+  ['beach','Beaches','Sun, sand and clear water','photo-1507525428034-b723cf961d3e'],
+  ['mountain','Mountains','Hikes, peaks and mountain towns','photo-1506905925346-21bda4d32df4'],
+  ['city','Cities','Food, museums and street life','photo-1502602898657-3e91760cbb34'],
+  ['culture','Culture & heritage','Temples, history and local traditions','photo-1493976040374-85c8e12f0c0e'],
+  ['desert','Deserts','Canyons, dunes and big skies','photo-1527333656061-ca7adf608ae1']
+];
+const REGION_TILES=[
+  ['India','India','Rajasthan, Kerala, Goa and the Himalaya','photo-1564507592333-c60657eea523'],
+  ['Asia','Asia','Japan, Bali, Nepal, Thailand and more','photo-1537996194471-e657df975ab4'],
+  ['Europe','Europe','Italy, France, Greece, Norway and more','photo-1516483638261-f4dbaf036963'],
+  ['Middle East & Africa','Middle East & Africa','Morocco, Jordan and Egypt','photo-1579606032821-4e6161c81bd3'],
+  ['North America','North America','Arizona, the Rockies and New York','photo-1474044159687-1ee9f3a51722']
+];
+function tileHTML(kind,[val,title,desc,img],count){
+  return `<button type="button" class="ctile" data-kind="${kind}" data-val="${esc(val)}" aria-label="${esc(title)}: ${count} trips. Show these destinations">
+    <img src="${IMG(img).replace('w=1000','w=700')}" alt="" loading="lazy" onerror="this.style.display='none'">
+    <h4>${esc(title)}</h4><p>${esc(desc)}</p><span>${count} trip${count===1?'':'s'}</span></button>`;
+}
+$('catTypes').innerHTML=TYPE_TILES.map(t=>tileHTML('type',t,trips.filter(x=>x.t.includes(t[0])).length)).join('');
+$('catRegions').innerHTML=REGION_TILES.map(t=>tileHTML('region',t,trips.filter(x=>regionOf(x)===t[0]).length)).join('');
+$('categories').addEventListener('click',e=>{
+  const b=e.target.closest('.ctile');if(!b)return;
+  q.value='';
+  if(b.dataset.kind==='type'){clickChip('regions','f','all');clickChip('chips','f',b.dataset.val)}
+  else{clickChip('chips','f','all');clickChip('regions','f',b.dataset.val)}
+  $('destinations').scrollIntoView({behavior:'smooth',block:'start'});
+});
+
+/* hero slideshow */
+const slides=[...document.querySelectorAll('.slide')],dots=document.getElementById('dots');
+let cur=0,timer;
+slides.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Photo '+(i+1));b.onclick=()=>{go(i);start()};dots.appendChild(b)});
+function go(i){cur=i;slides.forEach((s,j)=>s.classList.toggle('on',j===i));[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i))}
+function start(){clearInterval(timer);timer=setInterval(()=>go((cur+1)%slides.length),6500)}
+go(0);start();
+
+/* mobile menu */
+const nav=document.getElementById('nav'),burger=document.getElementById('burger');
+burger.onclick=()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');burger.setAttribute('aria-expanded',false)}));
+
+/* newsletter */
+document.getElementById('subForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=document.getElementById('email').value.trim(),m=document.getElementById('msg');
+  const ok=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
+  m.style.color=ok?'var(--lagoon)':'#b3402f';
+  m.textContent=ok?'You\u2019re subscribed. Check your inbox for a welcome note.':'Enter a valid email address, like name@example.com.';
+  if(ok)e.target.reset();
+});
+</script>
+</body>
+</html>
