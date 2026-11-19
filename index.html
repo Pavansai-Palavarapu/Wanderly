@@ -993,7 +993,7 @@ async function sbBooking(b,mail){
   try{
     const c=await SB.get();
     const {error}=await c.from('bookings').insert({ref:b.ref,trip:b.trip,start_date:b.date,guests:b.guests,total:b.total,paid:b.paid,status:b.status,lead_name:b.lead,phone:b.phone,email:mail||null,requests:b.req||null});
-    return error?'We could not save your booking: '+error.message:'';
+    return error?(error.code==='P0001'?error.message:'We could not save your booking: '+error.message):'';
   }catch(e){return 'We could not reach the booking server. Check your connection and try again.'}
 }
 async function sbCancel(ref){try{const c=await SB.get();const {error}=await c.from('bookings').update({status:'Cancelled'}).eq('ref',ref);return error?error.message:''}catch(e){return 'offline'}}
@@ -1005,6 +1005,18 @@ async function syncBookings(){
     const all=readJ('wl_bookings',[]).filter(b=>b.user!==u.email);
     data.forEach(r=>all.push({ref:r.ref,user:u.email,trip:r.trip,date:r.start_date,guests:r.guests,total:+r.total,paid:+r.paid,status:r.status,lead:r.lead_name,phone:r.phone,req:r.requests||'',created:r.created_at}));
     store.set('wl_bookings',JSON.stringify(all));renderAuth();if(myDlg.open)drawTrips();
+  }catch(e){}
+}
+async function syncPrices(){
+  if(!SB.on)return;
+  try{
+    const c=await SB.get();
+    const {data,error}=await c.from('trips').select('name,price');
+    if(error||!data||!data.length)return;
+    const m={};data.forEach(r=>m[r.name]=+r.price);
+    let changed=false;
+    trips.forEach(t=>{if(m[t.n]!=null&&m[t.n]!==t.p){t.p=m[t.n];changed=true}});
+    if(changed)render();
   }catch(e){}
 }
 async function syncReviews(){
@@ -1321,7 +1333,7 @@ if(SB.on){
   SB.get().then(async c=>{
     const {data}=await c.auth.getSession();
     if(!data.session&&me()){store.set('wl_session','');renderAuth()}else syncBookings();
-    syncReviews();
+    syncReviews();syncPrices();
   }).catch(()=>{});
 }
 routeHash();
