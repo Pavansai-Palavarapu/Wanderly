@@ -351,6 +351,36 @@ dialog.msgbox.wide{width:min(640px,94vw);max-height:92vh;overflow:auto}
 .res-note button:hover{background:var(--ink);color:#fff}
 @media(max-width:600px){.ctiles{grid-template-columns:1fr 1fr;gap:12px}.ctile{height:190px;padding:14px}.ctile h4{font-size:1.15rem}.ctile p{display:none}}
 
+
+/* GLOBE */
+.globe{background:radial-gradient(ellipse at 30% 20%,#1d1913 0,#110f0b 55%,#0a0908 100%);color:#fff}
+.globe .head h2{max-width:none}.globe-p{color:#c4baa0;max-width:62ch;margin-bottom:26px}
+.globe-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:28px;align-items:start}
+.gstage{position:relative;width:100%;aspect-ratio:1/1;max-height:min(680px,86vh);margin-inline:auto}
+.gstage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.gstage canvas:active{cursor:grabbing}
+.gstage canvas:focus-visible{outline:2px solid #e0bf7a;outline-offset:-4px;border-radius:50%}
+.gctl{position:absolute;right:6px;top:6px;display:grid;gap:8px;z-index:2}
+.gctl button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,164,92,.5);background:rgba(16,14,10,.78);color:#e0bf7a;font-size:1.15rem;cursor:pointer;backdrop-filter:blur(6px)}
+.gctl button:hover{background:#e0bf7a;color:#12100d}
+.gmsg{position:absolute;inset:auto 0 12px;text-align:center;color:#a9bfc6;font-size:.9rem;pointer-events:none}
+.gcard{position:absolute;left:0;right:0;bottom:0;margin:auto;max-width:330px;background:rgba(16,14,10,.94);border:1px solid rgba(201,164,92,.45);border-radius:18px;padding:12px;display:flex;gap:12px;align-items:center;backdrop-filter:blur(10px);z-index:3}
+.gcard img{width:78px;height:78px;border-radius:12px;object-fit:cover;background:var(--ink-2);flex:none}
+.gcard h3{font-family:var(--display);font-weight:400;font-size:1.1rem;line-height:1.2}
+.gcard p{font-size:.8rem;color:#c4baa0;margin:2px 0 6px}
+.gcard .row{display:flex;gap:8px}
+.gcard button{border:0;border-radius:30px;padding:7px 14px;font-weight:600;cursor:pointer;background:#e0bf7a;color:var(--ink)}
+.gcard button.x{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+.glist input{width:100%;margin:12px 0;padding:12px 16px;border:1px solid rgba(255,255,255,.25);border-radius:40px;background:rgba(255,255,255,.08);color:#fff;font:inherit}
+.glist input::placeholder{color:#8fa7af}
+.glist .chip{border-color:rgba(255,255,255,.3);color:#fff}.glist .chip:hover{border-color:#e0bf7a}
+#gUl{list-style:none;max-height:420px;overflow:auto;display:grid;gap:4px;padding-right:4px}
+#gUl button{width:100%;text-align:left;background:transparent;border:0;color:#fff;padding:9px 12px;border-radius:10px;cursor:pointer;font:inherit;display:flex;justify-content:space-between;gap:10px}
+#gUl button:hover,#gUl button[aria-current="true"]{background:rgba(224,191,122,.18)}
+#gUl small{color:#8fa7af}
+@media(max-width:900px){.globe-grid{grid-template-columns:1fr}#gUl{max-height:260px}.gstage{max-width:640px}}
+@media(max-width:520px){.gcard{left:6px;right:6px;max-width:none}.gcard img{width:64px;height:64px}.gctl{right:2px;top:2px}}
+
 /* RESPONSIVE */
 @media(max-width:960px){
   .nav ul,.nav .cta{display:none}
@@ -385,6 +415,7 @@ dialog.msgbox.wide{width:min(640px,94vw);max-height:92vh;overflow:auto}
     <a class="logo" href="#top" aria-label="Wanderly home">WANDERLY</a>
     <ul>
       <li><a href="#categories">Categories</a></li>
+      <li><a href="#globe">Globe</a></li>
       <li><a href="#destinations">Destinations</a></li>
       <li><a href="#planner">Plan a trip</a></li>
       <li><a href="#designers">Designers</a></li>
@@ -442,6 +473,26 @@ dialog.msgbox.wide{width:min(640px,94vw);max-height:92vh;overflow:auto}
       <h3 class="cat-h">Browse by region</h3>
       <p class="cat-p">Choose where in the world you want to go.</p>
       <div class="ctiles" id="catRegions"></div>
+    </div>
+  </section>
+
+  <section class="globe" id="globe">
+    <div class="wrap">
+      <div class="head"><h2>Every trip on one globe</h2></div>
+      <p class="globe-p">Drag to spin. Tap a marker, or pick a trip from the list. Numbered circles group nearby trips: tap one to zoom in.</p>
+      <div class="globe-grid">
+        <div class="gstage" id="gStage">
+          <canvas id="gCanvas" tabindex="0" role="img" aria-label="Interactive globe showing every Wanderly trip. Use the arrow keys to rotate and plus or minus to zoom. A full list is next to it."></canvas>
+          <div class="gctl"><button id="gIn" aria-label="Zoom in">+</button><button id="gOut" aria-label="Zoom out">&minus;</button><button id="gSpin" aria-pressed="false" aria-label="Pause rotation">&#10074;&#10074;</button></div>
+          <div class="gcard" id="gCard" hidden></div>
+          <p class="gmsg" id="gMsg">Loading the globe&hellip;</p>
+        </div>
+        <aside class="glist">
+          <div class="chips" id="gReg" role="group" aria-label="Jump to a region"></div>
+          <input id="gQ" type="search" placeholder="Find a trip" aria-label="Find a trip">
+          <ul id="gUl"></ul>
+        </aside>
+      </div>
     </div>
   </section>
 
@@ -1368,6 +1419,113 @@ $('categories').addEventListener('click',e=>{
   else{clickChip('chips','f','all');clickChip('regions','f',b.dataset.val)}
   $('destinations').scrollIntoView({behavior:'smooth',block:'start'});
 });
+
+
+/* interactive globe */
+const COORDS={"Bali, Indonesia":[115.2,-8.4],"Cinque Terre, Italy":[9.7,44.1],"Swiss Alps":[8,46.6],"Paris, France":[2.35,48.86],"Kyoto, Japan":[135.77,35.01],"Maldives":[73.2,3.2],"Dolomites, Italy":[11.9,46.4],"Pacific Coast Road Trip":[-121.9,36.6],"Grand Canyon & Sedona, Arizona":[-112.1,35.9],"Antelope Canyon & Monument Valley, Arizona":[-110.1,36.9],"Jaipur & Rajasthan, India":[75.8,26.9],"Agra & the Taj Mahal, India":[78.04,27.18],"Kerala Backwaters, India":[76.3,9.5],"Goa, India":[74,15.3],"Varanasi, India":[83,25.3],"Ladakh, India":[77.6,34.15],"Banff & Canadian Rockies, Canada":[-115.57,51.18],"Annapurna, Nepal":[84,28.6],"Norwegian Fjords, Norway":[6.9,61.9],"Spiti & Manali, Himachal, India":[78,32.2],"New York City, USA":[-74,40.71],"Istanbul, Turkey":[28.98,41],"Barcelona, Spain":[2.17,41.39],"Singapore":[103.82,1.35],"Marrakech, Morocco":[-8,31.63],"Angkor Wat & Siem Reap, Cambodia":[103.87,13.41],"Petra & Wadi Rum, Jordan":[35.4,30.3],"Cairo & the Nile, Egypt":[31,27],"Santorini, Greece":[25.4,36.4],"Amalfi Coast, Italy":[14.6,40.63],"Krabi & Phi Phi, Thailand":[98.9,8.06],"Andaman Islands, India":[92.98,11.98]};
+(function(){
+  const stage=$('gStage'),cv=$('gCanvas'),ctx=cv.getContext('2d'),msg=$('gMsg'),card=$('gCard');
+  const pts=trips.map((t,i)=>COORDS[t.n]?{i,t,ll:COORDS[t.n]}:null).filter(Boolean);
+  let proj,path,land,borders,grat,W=0,H=0,dpr=1,base=1,zoom=1,zt=1,rot=[-20,-15],rt=null,sel=-1,idle=0,drag=null,hits=[],vis=false,raf=0,last=0,started=false;
+  let spin=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ptr=new Map(),ang=d=>((d+540)%360)-180,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const syncSpin=()=>{$('gSpin').setAttribute('aria-pressed',!spin);$('gSpin').innerHTML=spin?'&#10074;&#10074;':'&#9654;';$('gSpin').setAttribute('aria-label',spin?'Pause rotation':'Start rotation')};
+  function size(){const r=stage.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;base=Math.min(W,H)/2*.88}
+  function loadJS(src){return new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.async=false;e.onload=ok;e.onerror=no;document.head.appendChild(e)})}
+  async function init(){
+    started=true;
+    try{
+      const CDN='https://cdn.jsdelivr.net/npm/';
+      await loadJS(CDN+'d3-array@3.2.4/dist/d3-array.min.js');await loadJS(CDN+'d3-geo@3.1.0/dist/d3-geo.min.js');await loadJS(CDN+'topojson-client@3.1.0/dist/topojson-client.min.js');
+      const w=await fetch(CDN+'world-atlas@2.0.2/countries-110m.json').then(r=>r.json());
+      land=topojson.feature(w,w.objects.land);borders=topojson.mesh(w,w.objects.countries,(a,b)=>a!==b);
+      grat=d3.geoGraticule10();proj=d3.geoOrthographic().clipAngle(90).precision(.6);path=d3.geoPath(proj,ctx);
+      msg.hidden=true;size();spin?0:0;go();
+    }catch(e){msg.textContent='The globe could not load. Use the list to browse every trip.'}
+  }
+  function draw(ts){
+    const dt=Math.min(50,ts-last||16);last=ts;
+    if(rt){rot[0]+=ang(rt[0]-rot[0])*.1;rot[1]+=(rt[1]-rot[1])*.1;if(Math.abs(ang(rt[0]-rot[0]))<.15&&Math.abs(rt[1]-rot[1])<.15)rt=null}
+    else if(spin&&!drag&&ts>idle)rot[0]+=dt*(sel>=0?.0025:.006);
+    zoom+=(zt-zoom)*.12;
+    proj.scale(base*zoom).translate([W/2,H/2]).rotate(rot);
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+    const R=base*zoom,g=ctx.createRadialGradient(W/2,H/2,R*.96,W/2,H/2,R*1.12);
+    g.addColorStop(0,'rgba(201,164,92,.28)');g.addColorStop(1,'rgba(201,164,92,0)');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(W/2,H/2,R*1.12,0,7);ctx.fill();
+    const o=ctx.createRadialGradient(W*.4,H*.38,R*.1,W/2,H/2,R);o.addColorStop(0,'#2a241a');o.addColorStop(1,'#0c0a07');
+    ctx.beginPath();path({type:'Sphere'});ctx.fillStyle=o;ctx.fill();
+    ctx.beginPath();path(grat);ctx.strokeStyle='rgba(224,191,122,.11)';ctx.lineWidth=.6;ctx.stroke();
+    ctx.beginPath();path(land);ctx.fillStyle='#38332b';ctx.fill();
+    ctx.beginPath();path(borders);ctx.strokeStyle='rgba(224,191,122,.3)';ctx.lineWidth=.5;ctx.stroke();
+    ctx.beginPath();path({type:'Sphere'});ctx.strokeStyle='rgba(224,191,122,.5)';ctx.lineWidth=1;ctx.stroke();
+    const c=[-rot[0],-rot[1]],vp=[],used=new Set(),cl=[];hits=[];
+    if(zoom<2.4){
+      ctx.font=`italic ${Math.max(11,R*.05)}px "Bodoni Moda",Georgia,serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='rgba(224,191,122,.5)';
+      [['Pacific Ocean',-150,5],['Atlantic Ocean',-35,22],['Indian Ocean',78,-24],['Southern Ocean',20,-62]].forEach(o=>{if(d3.geoDistance([o[1],o[2]],c)<1.2){const q=proj([o[1],o[2]]);ctx.fillText(o[0],q[0],q[1])}});
+    }
+    pts.forEach(p=>{if(d3.geoDistance(p.ll,c)<1.5){const s=proj(p.ll);vp.push({p,x:s[0],y:s[1]})}});
+    vp.forEach(a=>{if(used.has(a))return;const m=[a];used.add(a);vp.forEach(b=>{if(!used.has(b)&&Math.hypot(a.x-b.x,a.y-b.y)<30){m.push(b);used.add(b)}});cl.push(m)});
+    ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='600 13px Figtree,sans-serif';
+    cl.forEach(m=>{
+      const x=m.reduce((a,v)=>a+v.x,0)/m.length,y=m.reduce((a,v)=>a+v.y,0)/m.length,on=m.some(v=>v.p.i===sel);
+      ctx.beginPath();ctx.arc(x,y,m.length>1?16:on?11:8,0,7);
+      ctx.fillStyle=on?'#e0bf7a':'rgba(14,12,9,.9)';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#e0bf7a';ctx.stroke();
+      if(m.length>1){ctx.fillStyle='#e0bf7a';ctx.fillText(m.length,x,y+1)}
+      else if(!on){ctx.beginPath();ctx.arc(x,y,3,0,7);ctx.fillStyle='#e0bf7a';ctx.fill()}
+      hits.push({x,y,r:m.length>1?18:14,idx:m.map(v=>v.p.i)});
+    });
+  }
+  function loop(ts){if(!vis)return;draw(ts);raf=requestAnimationFrame(loop)}
+  function go(){if(vis&&!raf&&proj){last=0;raf=requestAnimationFrame(t=>{raf=0;loop(t)})}}
+  function hit(x,y){return hits.find(h=>Math.hypot(h.x-x,h.y-y)<=h.r+6)}
+  function aim(list,z){const ll=list.map(i=>COORDS[trips[i].n]);rt=[-ll.reduce((a,v)=>a+v[0],0)/ll.length,-ll.reduce((a,v)=>a+v[1],0)/ll.length];zt=z;idle=performance.now()+1200}
+  function select(i,fly=true){
+    sel=i;const t=trips[i];
+    card.hidden=false;
+    card.innerHTML=`<img src="${IMG(t.i).replace('w=1000','w=200')}" alt="" onerror="this.style.visibility='hidden'"><div><h3>${esc(t.n)}</h3><p>${esc(t.tag)} · from ${money(t.p)}</p><div class="row"><button type="button" data-a="open">View trip</button><button type="button" class="x" data-a="close">Close</button></div></div>`;
+    document.querySelectorAll('#gUl button').forEach(b=>b.setAttribute('aria-current',+b.dataset.i===i));
+    if(fly&&proj)aim([i],1.9);
+  }
+  card.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a==='open')openTrip(sel);else{sel=-1;card.hidden=true;zt=1;rt=null;idle=0;document.querySelectorAll('#gUl button').forEach(x=>x.removeAttribute('aria-current'))}});
+  function pos(e){const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,pos(e));drag={x:e.clientX,y:e.clientY,moved:0,d:0};rt=null});
+  cv.addEventListener('pointermove',e=>{
+    if(!proj)return;const p=pos(e);
+    if(!ptr.has(e.pointerId)){const h=hit(p[0],p[1]);cv.style.cursor=h?'pointer':'grab';cv.title=h?(h.idx.length>1?h.idx.length+' trips here. Tap to zoom in':trips[h.idx[0]].n):'';return}
+    const prev=ptr.get(e.pointerId);ptr.set(e.pointerId,p);
+    if(ptr.size===2){const [a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(drag.d)zt=clamp(zt*d/drag.d,.8,3.4);drag.d=d;drag.moved=99;return}
+    const dx=p[0]-prev[0],dy=p[1]-prev[1];drag.moved+=Math.abs(dx)+Math.abs(dy);
+    const k=75/proj.scale();rot[0]+=dx*k;rot[1]=clamp(rot[1]-dy*k,-80,80);
+  });
+  const up=e=>{
+    if(!ptr.has(e.pointerId))return;const p=ptr.get(e.pointerId);ptr.delete(e.pointerId);
+    if(drag&&drag.moved<6&&e.type==='pointerup'&&proj){const h=hit(p[0],p[1]);if(h){if(h.idx.length===1)select(h.idx[0]);else aim(h.idx,clamp(zoom*2.4,1.4,3.4))}}
+    if(!ptr.size){drag=null;idle=performance.now()+1500}
+  };
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  cv.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();zt=clamp(zt*(e.deltaY<0?1.12:.9),.8,3.4)},{passive:false});
+  cv.addEventListener('keydown',e=>{
+    const k=12/zoom;let used=true;
+    if(e.key==='ArrowLeft')rot[0]+=k;else if(e.key==='ArrowRight')rot[0]-=k;
+    else if(e.key==='ArrowUp')rot[1]=clamp(rot[1]+k,-80,80);else if(e.key==='ArrowDown')rot[1]=clamp(rot[1]-k,-80,80);
+    else if(e.key==='+'||e.key==='=')zt=clamp(zt*1.25,.8,3.4);else if(e.key==='-'||e.key==='_')zt=clamp(zt/1.25,.8,3.4);
+    else if(e.key==='Escape'){sel=-1;card.hidden=true;zt=1}else used=false;
+    if(used){e.preventDefault();rt=null;idle=e.key==='Escape'?0:performance.now()+2000}
+  });
+  if(matchMedia('(pointer: coarse)').matches){const gp=document.querySelector('.globe-p');if(gp)gp.textContent='Swipe sideways to spin and pinch to zoom, or use + and −. Tap a marker, or pick a trip from the list. Numbered circles group nearby trips: tap one to zoom in.'}
+  $('gIn').onclick=()=>{zt=clamp(zt*1.35,.8,3.4)};$('gOut').onclick=()=>{zt=clamp(zt/1.35,.8,3.4)};
+  $('gSpin').onclick=()=>{spin=!spin;syncSpin()};syncSpin();
+  const regs=['India','Asia','Europe','Middle East & Africa','North America'];
+  $('gReg').innerHTML=regs.map(r=>`<button type="button" class="chip" data-r="${esc(r)}">${esc(r)}</button>`).join('');
+  $('gReg').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const m=pts.filter(p=>regionOf(p.t)===b.dataset.r).map(p=>p.i);if(m.length){sel=-1;card.hidden=true;aim(m,1.5)}});
+  function list(){const q=$('gQ').value.trim().toLowerCase();$('gUl').innerHTML=pts.filter(p=>!q||(p.t.n+' '+regionOf(p.t)).toLowerCase().includes(q)).map(p=>`<li><button type="button" data-i="${p.i}"${p.i===sel?' aria-current="true"':''}>${esc(p.t.n)}<small>${esc(regionOf(p.t))}</small></button></li>`).join('')}
+  $('gQ').addEventListener('input',list);
+  $('gUl').addEventListener('click',e=>{const b=e.target.closest('button');if(b){select(+b.dataset.i);if(!proj)openTrip(+b.dataset.i)}});
+  list();
+  new ResizeObserver(()=>{if(proj){size();go()}}).observe(stage);
+  new IntersectionObserver(en=>{vis=en[0].isIntersecting;if(vis&&!started)init();if(vis)go();else{cancelAnimationFrame(raf);raf=0}},{rootMargin:'200px'}).observe(stage);
+})();
 
 /* hero slideshow */
 const slides=[...document.querySelectorAll('.slide')],dots=document.getElementById('dots');
