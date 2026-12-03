@@ -4,6 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wanderly – Journeys worth leaving home for</title>
+<meta name="description" content="Wanderly plans beach, mountain, city and culture trips with expert travel designers. Browse 32 destinations, plan a trip and book online.">
+<link rel="canonical" href="https://pavansai-palavarapu.github.io/wanderly/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0b2530">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wanderly">
+<meta property="og:title" content="Wanderly – Journeys worth leaving home for">
+<meta property="og:description" content="Wanderly plans beach, mountain, city and culture trips with expert travel designers. Browse 32 destinations, plan a trip and book online.">
+<meta property="og:url" content="https://pavansai-palavarapu.github.io/wanderly/">
+<meta property="og:image" content="https://pavansai-palavarapu.github.io/wanderly/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wanderly. Journeys worth leaving home for.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wanderly – Journeys worth leaving home for">
+<meta name="twitter:description" content="Wanderly plans beach, mountain, city and culture trips with expert travel designers. Browse 32 destinations, plan a trip and book online.">
+<meta name="twitter:image" content="https://pavansai-palavarapu.github.io/wanderly/og-image.png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1332,6 +1351,7 @@ $('rvForm').addEventListener('submit',e=>{
   const text=$('rvText').value.trim(),err=$('rvErr');
   if(!rvStar){err.textContent='Choose a star rating.';return}
   if(text.length<10){err.textContent='Write at least a short sentence (10 characters).';return}
+  if(/(https?:\/\/|www\.)/i.test(text)){err.textContent='Please do not include links in reviews.';return}
   const stay={star:rvStar,text},tripIdx=cur_i;
   requireLogin(()=>{
     const u=me(),all=readJ('wl_reviews',{}),t=trips[tripIdx],list=all[t.n]||[];
