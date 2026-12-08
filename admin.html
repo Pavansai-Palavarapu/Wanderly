@@ -57,12 +57,6 @@ code{background:var(--mist);padding:2px 6px;border-radius:6px}
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#0b2530">
 </head>
 <body>
-<!-- Cookie Consent Banner -->
-<div id="cookie-consent" style="position:fixed;bottom:0;left:0;width:100%;background:var(--ink);color:#fff;padding:16px 24px;text-align:center;z-index:100;display:none">
-  We use cookies to improve your experience. By continuing, you consent to our use of cookies. <a href="privacy.html" style="color:#c9a45c;text-decoration:underline">Learn more</a>
-  <button id="accept-cookies" style="margin-left:24px;padding:8px 16px;border:none;border-radius:40px;background:var(--brass);color:#0b2530;font-weight:600;cursor:pointer">Accept</button>
-</div>
-
 <header class="top">
   <h1>WANDERLY<small>Owner dashboard</small></h1>
   <div class="who" id="who" hidden><span id="whoMail"></span><button class="btn" id="out">Sign out</button></div>
@@ -199,7 +193,6 @@ $('re').onclick=async()=>{await refresh();toast('Refreshed')};
 $('tB').onclick=()=>{$('pB').hidden=false;$('pR').hidden=true;$('tB').setAttribute('aria-selected',true);$('tR').setAttribute('aria-selected',false)};
 $('tR').onclick=()=>{$('pB').hidden=true;$('pR').hidden=false;$('tR').setAttribute('aria-selected',true);$('tB').setAttribute('aria-selected',false)};
 $('out').onclick=async()=>{await sb.auth.signOut();location.reload()};
-initCookieBanner();
 start();
 </script>
 </body>
