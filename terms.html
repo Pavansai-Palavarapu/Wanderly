@@ -25,6 +25,11 @@ nav.legal{margin-top:50px;padding-top:22px;border-top:1px solid #d6dfdc;display:
 </style><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#0b2530">
 </head>
 <body><header><a href="index.html">WANDERLY</a></header>
+<!-- Cookie Consent Banner -->
+<div id="cookie-consent" style="position:fixed;bottom:0;left:0;width:100%;background:var(--ink);color:#fff;padding:16px 24px;text-align:center;z-index:100;display:none">
+  We use cookies to improve your experience. By continuing, you consent to our use of cookies. <a href="privacy.html" style="color:#c9a45c;text-decoration:underline">Learn more</a>
+  <button id="accept-cookies" style="margin-left:24px;padding:8px 16px;border:none;border-radius:40px;background:var(--brass);color:#0b2530;font-weight:600;cursor:pointer">Accept</button>
+</div>
 <main><h1>Terms &amp; Conditions</h1><p class="upd">Last updated: November 17, 2026</p>
 
 <p>These terms explain how you may use the Wanderly website and how trip bookings work. By using the website or making a booking, you agree to them. Please read them together with our <a href="privacy.html">Privacy Policy</a> and <a href="refund.html">Refund &amp; Cancellation Policy</a>.</p>
@@ -89,4 +94,9 @@ nav.legal{margin-top:50px;padding-top:22px;border-top:1px solid #d6dfdc;display:
 <h2>18. Contact</h2>
 <p><mark>[Business name]</mark><br><mark>[registered business address]</mark><br><mark>[contact email]</mark> · <mark>[contact phone]</mark></p>
 
-<nav class="legal" aria-label="Legal pages"><a href="terms.html">Terms &amp; Conditions</a><a href="privacy.html">Privacy Policy</a><a href="refund.html">Refund &amp; Cancellation Policy</a><a href="index.html">Back to the website</a></nav></main></body></html>
+<nav class="legal" aria-label="Legal pages"><a href="terms.html">Terms &amp; Conditions</a><a href="privacy.html">Privacy Policy</a><a href="refund.html">Refund &amp; Cancellation Policy</a><a href="index.html">Back to the website</a></nav>
+
+<script>
+function initCookieBanner(){if(!localStorage.getItem('wanderly_cookies_accepted')){document.getElementById('cookie-consent').style.display='block';}$('accept-cookies').onclick=()=>{localStorage.setItem('wanderly_cookies_accepted','true');$('#cookie-consent').style.display='none'};
+$('privacy-link').onclick=()=>window.open('privacy.html','_blank');}
+</script></main></body></html>

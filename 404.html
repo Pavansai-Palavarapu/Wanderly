@@ -14,4 +14,14 @@ a:hover{background:#e0bf7a}
 </style></head>
 <body><main><div class="logo">WANDERLY</div><h1>404</h1>
 <p>This page took a wrong turn. The trip you are looking for is not here, but plenty of others are.</p>
-<a href="https://pavansai-palavarapu.github.io/wanderly/">Back to the home page</a></main></body></html>
+<!-- Cookie Consent Banner -->
+<div id="cookie-consent" style="position:fixed;bottom:0;left:0;width:100%;background:var(--ink);color:#fff;padding:16px 24px;text-align:center;z-index:100;display:none">
+  We use cookies to improve your experience. By continuing, you consent to our use of cookies. <a href="privacy.html" style="color:#c9a45c;text-decoration:underline">Learn more</a>
+  <button id="accept-cookies" style="margin-left:24px;padding:8px 16px;border:none;border-radius:40px;background:var(--brass);color:#0b2530;font-weight:600;cursor:pointer">Accept</button>
+</div>
+<a href="https://pavansai-palavarapu.github.io/wanderly/">Back to the home page</a></main>
+
+<script>
+function initCookieBanner(){if(!localStorage.getItem('wanderly_cookies_accepted')){document.getElementById('cookie-consent').style.display='block';}$('accept-cookies').onclick=()=>{localStorage.setItem('wanderly_cookies_accepted','true');$('#cookie-consent').style.display='none'}}
+</script>
+</body></html>
