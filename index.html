@@ -68,17 +68,14 @@ button,input,select{font:inherit;color:inherit}
 .field:nth-child(3){border-right:0}
 .field label{font-size:.78rem;color:var(--muted);margin-bottom:2px}
 .field input,.field select{border:0;background:transparent;font-size:1rem;font-weight:500;outline:0;width:100%;padding:2px 0}
-
-/* COOKIE CONSENT */
-#cookie-consent{position:fixed;bottom:0;left:0;width:100%;background:var(--ink);color:#fff;padding:16px 24px;text-align:center;z-index:100;display:none}
-#cookie-consent a{color:#c9a45c;text-decoration:underline}
-#cookie-consent button{margin-left:24px;padding:8px 16px;border:none;border-radius:40px;background:var(--brass);color:#0b2530;font-weight:600;cursor:pointer}
-
-/* HERO SLIDES */
-.hero-slides{position:relative;height:100%;width:100%}
-.hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.06);transition:opacity 1.8s ease,transform 9s ease}
-.hero-slide.on{opacity:1;transform:scale(1)}
-.hero-slide.active{opacity:1;transform:scale(1)}
+.field:focus-within{background:var(--mist);border-radius:18px 0 0 18px}
+.search button{margin:8px;padding:0 30px;border:0;border-radius:12px;background:var(--ink);color:#fff;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:10px;transition:.25s}
+.search button:hover{background:var(--lagoon)}
+.search svg{width:18px;height:18px}
+.wordmark{position:relative;z-index:2;font-family:var(--display);font-size:clamp(3.4rem,17.5vw,17rem);letter-spacing:.06em;line-height:.8;text-align:center;color:rgba(255,255,255,.14);white-space:nowrap;user-select:none;padding-top:30px;margin-bottom:-.12em;overflow:hidden}
+.dots{display:flex;gap:8px;margin-top:22px}
+.dots button{width:34px;height:3px;border:0;background:rgba(255,255,255,.35);cursor:pointer;border-radius:2px;padding:0}
+.dots button.on{background:var(--brass)}
 
 /* DESTINATIONS */
 section{padding:clamp(70px,9vw,130px) 0}
@@ -138,6 +135,7 @@ footer ul a:hover{color:var(--brass)}
 .foot h4{color:#fff;font-weight:600;margin-bottom:14px;font-size:.95rem}
 .legal{margin-top:46px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);font-size:.85rem}
 
+
 /* DETAIL MODAL */
 .card:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
 .card .more{position:absolute;left:26px;top:22px;font-size:.85rem;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);padding:6px 14px;border-radius:30px;opacity:0;transform:translateY(-6px);transition:.3s}
@@ -194,180 +192,50 @@ dialog.modal::backdrop{background:rgba(6,20,27,.72);backdrop-filter:blur(6px)}
 }
 @media(max-width:520px){dialog.modal{width:100vw;max-height:100vh;height:100vh;border-radius:0}.m-scroll{max-height:100vh;height:100%}.m-hl{grid-template-columns:1fr}}
 
+
 /* DESIGNERS */
 .dz{background:var(--paper)}
 .dz-bar{display:grid;grid-template-columns:1fr 220px;gap:12px;max-width:760px;margin-bottom:34px}
 .dz-bar input,.dz-bar select{padding:15px 20px;border:1px solid #c5d1ce;border-radius:50px;background:#fff;font-size:1rem;outline:0;width:100%}
 .dz-bar input:focus,.dz-bar select:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(201,164,92,.35)}
-
-/* MOBILE NAV */
-@media(max-width:768px){
-  .nav{padding:16px 0}
-  .nav .wrap{flex-direction:column;gap:16px}
-  .nav ul{gap:16px}
-  .burger{display:block}
-  .nav ul.active{display:flex}
-}
-
-/* ANIMATION KEYFRAMES */
-@keyframes slideIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
 </style>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#0b2530">
 </head>
 <body>
+<header class="nav">
+  <div class="wrap">
+    <a href="index.html" class="logo">WANDERLY</a>
+    <button class="burger" aria-label="Menu" aria-expanded="false"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <ul>
+      <li><a href="index.html">Destinations</a></li>
+      <li><a href="index.html#why">Why us</a></li>
+      <li><a href="index.html#news">Newsletter</a></li>
+      <li><a href="#" class="cta">My trips</a></li>
+    </ul>
+  </div>
+</header>
+<section class="hero">
+  <div class="slide on" style="background-image:url(https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2000&q=80)"></div>
+  <div class="slide" style="background-image:url(https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=2000&q=80)"></div>
+  <div class="hero-in wrap">
+    <h1>Journeys worth <em>leaving home</em> for</h1>
+    <form class="search">
+      <div class="field"><label>Where</label><select><option>Beach</option><option>Mountain</option><option>City</option><option>Culture</option></select></div>
+      <div class="field"><label>When</label><input type="month"></div>
+      <div class="field"><label>Who</label><input type="number" placeholder="Travellers"></div>
+      <button><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>Search</button>
+    </form>
+  </div>
+  <div class="wordmark">WANDERLY</div>
+</section>
 <!-- Cookie Consent Banner -->
 <div id="cookie-consent" style="position:fixed;bottom:0;left:0;width:100%;background:var(--ink);color:#fff;padding:16px 24px;text-align:center;z-index:100;display:none">
   We use cookies to improve your experience. By continuing, you consent to our use of cookies. <a href="privacy.html" style="color:#c9a45c;text-decoration:underline">Learn more</a>
   <button id="accept-cookies" style="margin-left:24px;padding:8px 16px;border:none;border-radius:40px;background:var(--brass);color:#0b2530;font-weight:600;cursor:pointer">Accept</button>
 </div>
-
-<header class="top">
-  <h1>WANDERLY<small>Owner dashboard</small></h1>
-  <div class="who" id="who" hidden><span id="whoMail"></span><button class="btn" id="out">Sign out</button></div>
-</header>
-<main>
-  <section class="card center" id="login">
-    <h2>Owner sign-in</h2>
-    <p>Only the owner account can see bookings and reviews. Other accounts are refused by the database.</p>
-    <div id="gHost"></div>
-    <div class="err" id="err" role="alert"></div>
-  </section>
-
-  <section id="app" hidden>
-    <div class="stats" id="stats"></div>
-    <div class="tabs" role="tablist">
-      <button class="tab" role="tab" id="tB" aria-selected="true">Bookings</button>
-      <button class="tab" role="tab" id="tR" aria-selected="false">Reviews</button>
-    </div>
-    <div id="pB">
-      <div class="bar">
-        <input class="grow" id="q" type="search" placeholder="Search ref, trip, name, phone or email" aria-label="Search bookings">
-        <select id="fs" aria-label="Filter by status"><option value="">All statuses</option><option>Confirmed</option><option>Held for 48 hours</option><option>Cancelled</option><option>Completed</option></select>
-        <button class="dark" id="csv">Export CSV</button>
-        <button class="dark" id="re">Refresh</button>
-      </div>
-      <div class="wrapt"><table><thead><tr><th>Ref</th><th>Booked</th><th>Trip</th><th>Start</th><th>People</th><th>Total</th><th>Paid</th><th>Lead traveller</th><th>Contact</th><th>Requests</th><th>Status</th></tr></thead><tbody id="tb"></tbody></table><div class="empty" id="em" hidden>No bookings match.</div></div>
-    </div>
-    <div id="pR" hidden><div class="wrapt" id="rl"></div></div>
-  </section>
-</main>
-<div class="toast" id="toast" role="status"></div>
-
 <script>
-/* ---- Fill these in (same values as wanderly.html) ---- */
-const SUPABASE_URL='https://bbjqnhgjvuqgtnejgmzx.supabase.co';
-const SUPABASE_ANON_KEY='sb_publishable_2zs1XuXLOz4kISO42eAz1w_4zC579Iz';   // public publishable key (safe in a web page). Never put a secret or service_role key here.
-const GOOGLE_CLIENT_ID='890766984566-k9l59scilhrd5ltagpg00jnc8rmke2k0.apps.googleusercontent.com';
-/* ------------------------------------------------------- */
-
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let sb=null,rows=[],reviews=[],tt;
-
-// Cookie consent
-function showCookieBanner(){$('#cookie-consent').style.display='block';}
-function acceptCookies(){$('#cookie-consent').style.display='none';localStorage.setItem('wanderly_cookies_accepted','true');}
-function cookiesAccepted(){return localStorage.getItem('wanderly_cookies_accepted')==='true';}
-function initCookieBanner(){if(!cookiesAccepted()){showCookieBanner();}$('accept-cookies').onclick=acceptCookies;}
-
-const money=n=>'$'+Math.round(+n||0).toLocaleString();
-let sb=null,rows=[],reviews=[],tt;
-function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
-function load(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.async=true;s.onload=ok;s.onerror=()=>no(new Error('Could not load '+src));document.head.appendChild(s)})}
-
-async function start(){
-  if(!SUPABASE_URL||!SUPABASE_ANON_KEY){$('err').innerHTML='Backend not connected yet. Open <code>admin.html</code> in a text editor and fill in <code>SUPABASE_URL</code> and <code>SUPABASE_ANON_KEY</code>.';return}
-  if(location.protocol==='file:'){$('err').textContent='Open this page through a local server (http://localhost), not as a file.;return'}
-  try{
-    await load('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1/dist/umd/supabase.js');
-    sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-    await load('https://accounts.google.com/gsi/client');
-    google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,ux_mode:'popup',callback:async r=>{
-      $('err').textContent='';
-      const {error}=await sb.auth.signInWithIdToken({provider:'google',token:r.credential});
-      if(error){$('err').textContent='Sign-in failed: '+error.message;return}
-      await enter();
-    }});
-    const {data}=await sb.auth.getSession();
-    if(data.session){await enter();return}
-    drawBtn();
-  }catch(e){$('err').textContent=e.message}
-}
-function drawBtn(){$('gHost').innerHTML='';google.accounts.id.renderButton($('gHost'),{theme:'outline',size:'large',shape:'pill',text:'signin_with',width:300})}
-
-async function enter(){
-  const {data:ok,error}=await sb.rpc('is_owner');
-  if(error||ok!==true){
-    await sb.auth.signOut();
-    $('login').hidden=false;$('app').hidden=true;$('who').hidden=true;
-    $('err').textContent='This Google account is not the owner, so access is refused.';
-    drawBtn();return;
-  }
-  const {data:{user}}=await sb.auth.getUser();
-  $('whoMail').textContent=user.email;$('who').hidden=false;$('login').hidden=true;$('app').hidden=false;
-  await refresh();
-}
-async function refresh(){
-  const [b,r]=await Promise.all([
-    sb.from('bookings').select('*').order('created_at',{ascending:false}),
-    sb.from('reviews').select('*').order('created_at',{ascending:false})
-  ]);
-  if(b.error||r.error){toast('Could not load data: '+(b.error||r.error).message);return}
-  rows=b.data;reviews=r.data;drawStats();drawBookings();drawReviews();
-}
-function drawStats(){
-  const live=rows.filter(x=>x.status==='Confirmed'||x.status==='Completed');
-  const s=[['Bookings',rows.length],['Confirmed',rows.filter(x=>x.status==='Confirmed').length],['Held (48h)',rows.filter(x=>x.status==='Held for 48 hours').length],
-    ['Cancelled',rows.filter(x=>x.status==='Cancelled').length],['Travellers',live.reduce((a,x)=>a+x.guests,0)],['Booked value',money(live.reduce((a,x)=>a+ +x.total,0))],['Paid so far',money(rows.filter(x=>x.status!=='Cancelled').reduce((a,x)=>a+ +x.paid,0))],['Reviews',reviews.length]];
-  $('stats').innerHTML=s.map(([a,b])=>`<div class="stat"><span>${a}</span><b>${esc(b)}</b></div>`).join('');
-}
-const STAT=['Confirmed','Held for 48 hours','Completed','Cancelled'];
-function filtered(){
-  const q=$('q').value.trim().toLowerCase(),f=$('fs').value;
-  return rows.filter(x=>(!f||x.status===f)&&(!q||[x.ref,x.trip,x.lead_name,x.phone,x.email,x.requests].join(' ').toLowerCase().includes(q)));
-}
-function drawBookings(){
-  const l=filtered();$('em').hidden=l.length>0;
-  $('tb').innerHTML=l.map(x=>`<tr>
-    <td><b>${esc(x.ref)}</b></td>
-    <td>${esc(new Date(x.created_at).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}))}</td>
-    <td>${esc(x.trip)}</td><td>${esc(x.start_date)}</td><td>${x.guests}</td>
-    <td>${money(x.total)}</td><td>${money(x.paid)}</td>
-    <td>${esc(x.lead_name)}</td>
-    <td><a href="tel:${esc(x.phone)}">${esc(x.phone)}</a>${x.email?`<small>${esc(x.email)}</small>`:''}</td>
-    <td>${esc(x.requests||'')}</td>
-    <td>${x.status==='Cancelled'?'<b class="lock">Cancelled</b><small>Final. It cannot be reopened.</small>':`<select data-id="${esc(x.id)}" aria-label="Status for ${esc(x.ref)}">${STAT.map(s=>`<option${s===x.status?' selected':''}>${s}</option>`).join('')}</select>`}</td></tr>`).join('');
-}
-$('tb').addEventListener('change',async e=>{
-  const s=e.target.closest('select[data-id]');if(!s)return;
-  if(s.value==='Cancelled'&&!confirm('Cancel this booking? A cancelled booking is final and cannot be reopened.')){drawBookings();return}
-  const {error}=await sb.from('bookings').update({status:s.value}).eq('id',s.dataset.id);
-  if(error){toast('Could not update: '+error.message);drawBookings();return}
-  const r=rows.find(x=>x.id===s.dataset.id);if(r)r.status=s.value;drawStats();drawBookings();toast('Status updated');
-});
-function drawReviews(){
-  $('rl').innerHTML=reviews.length?reviews.map(r=>`<div class="rv"><div><span class="st">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</span> <b>${esc(r.name)}</b> on ${esc(r.trip)}<div>${esc(r.body)}</div></div><button data-id="${esc(r.id)}">Delete</button></div>`).join(''):'<div class="empty">No reviews yet.</div>';
-}
-$('rl').addEventListener('click',async e=>{
-  const b=e.target.closest('button[data-id]');if(!b||!confirm('Delete this review?'))return;
-  const {error}=await sb.from('reviews').delete().eq('id',b.dataset.id);
-  if(error){toast('Could not delete: '+error.message);return}
-  reviews=reviews.filter(r=>r.id!==b.dataset.id);drawReviews();drawStats();toast('Review deleted');
-});
-const cell=v=>{let t=String(v??'');if(/^[=+\-@\t\r]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};
-$('csv').onclick=()=>{
-  const h=['ref','booked_at','trip','start_date','guests','total','paid','status','lead_name','phone','email','requests'];
-  const out=[h.join(',')].concat(filtered().map(x=>[x.ref,x.created_at,x.trip,x.start_date,x.guests,x.total,x.paid,x.status,x.lead_name,x.phone,x.email,x.requests].map(cell).join(',')).join('\n'));
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'text/csv'}));a.download='wanderly-bookings.csv';a.click();URL.revokeObjectURL(a.href);
-};
-$('q').addEventListener('input',drawBookings);$('fs').addEventListener('change',drawBookings);
-$('re').onclick=async()=>{await refresh();toast('Refreshed')};
-$('tB').onclick=()=>{$('pB').hidden=false;$('pR').hidden=true;$('tB').setAttribute('aria-selected',true);$('tR').setAttribute('aria-selected',false)};
-$('tR').onclick=()=>{$('pB').hidden=true;$('pR').hidden=false;$('tR').setAttribute('aria-selected',true);$('tB').setAttribute('aria-selected',false)};
-$('out').onclick=async()=>{await sb.auth.signOut();location.reload()};
+function initCookieBanner(){if(!localStorage.getItem('wanderly_cookies_accepted')){document.getElementById('cookie-consent').style.display='block';}$('accept-cookies').onclick=()=>{localStorage.setItem('wanderly_cookies_accepted','true');$('#cookie-consent').style.display='none'}}
 initCookieBanner();
-start();
 </script>
 </body>
 </html>
